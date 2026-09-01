@@ -9,10 +9,11 @@
 		<div class="animate-in mb-32 grid grid-cols-1 items-center gap-16 lg:grid-cols-5">
 			<div class="lg:col-span-3">
 				<p class="text-xl leading-relaxed font-light text-gray-600 dark:text-gray-400">
-					I am an Informatics Engineering graduate with a 3.93 GPA and internship experience
-					building internal warehouse systems for Alfamart Supply & Distribution. My work focuses on
-					backend engineering, operational workflows, and digital products that stay close to real
-					user needs.
+					I am a fullstack developer working remotely with Codingo Assignments Pte. Ltd. in
+					Singapore, and an Informatics Engineering graduate with a 3.93 GPA. Before that I built
+					internal warehouse systems during an internship at Alfamart Supply & Distribution. My work
+					focuses on backend engineering, operational workflows, and digital products that stay
+					close to real user needs.
 				</p>
 			</div>
 			<div class="relative overflow-hidden lg:col-span-2">
@@ -40,7 +41,9 @@
 						class="border-b border-gray-200 pb-12 transition-colors duration-300 hover:border-[#0736fe] dark:border-gray-800"
 					>
 						<div class="mb-4 flex flex-col justify-between md:flex-row md:items-center">
-							<h4 class="text-2xl font-medium transition-colors duration-300 hover:text-[#0736fe]">
+							<!-- No hover colour here: career entries have no destination, and a
+							     colour change on hover reads as "clickable" when nothing is. -->
+							<h4 class="text-2xl font-medium">
 								{item.institution}
 							</h4>
 							<span class="text-gray-600 dark:text-gray-400">{item.date}</span>
