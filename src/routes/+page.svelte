@@ -27,6 +27,7 @@
 
 	onMount(() => {
 		let idleHandle: number | undefined;
+		let cleanupThree: (() => void) | null = null;
 		const requestIdle: (callback: () => void, options?: { timeout: number }) => number =
 			'requestIdleCallback' in window
 				? (callback, options) => window.requestIdleCallback(callback, options)
@@ -53,9 +54,10 @@
 		}, 16);
 		document.addEventListener('mousemove', handleMouse);
 
-		setTimeout(() => {
-			isLoading = false;
-		}, 300);
+		// Nothing is being waited on here, so hide the loader as soon as the page
+		// is mounted. The 300ms timer this replaces was pure padding and counted
+		// straight against Largest Contentful Paint.
+		isLoading = false;
 
 		// Lazy load Three.js after page is interactive (skip if reduced motion)
 		const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -73,6 +75,7 @@
 								camera = threeScene.camera;
 								renderer = threeScene.renderer;
 								particles = threeScene.particles;
+								cleanupThree = threeScene.cleanup;
 								animate();
 							}
 						} catch {
@@ -90,7 +93,7 @@
 				cancelIdle(idleHandle);
 			}
 			rafThrottle?.stop();
-			renderer?.dispose?.();
+			cleanupThree?.();
 		};
 	});
 
@@ -139,62 +142,10 @@
 
 <FooterSection />
 
-<style>
-	:global(*, *::before, *::after) {
-		cursor:
-			url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iNCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiLz4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxIiBvcGFjaXR5PSIwLjYiLz4KPC9zdmc+')
-				16 16,
-			auto !important;
-	}
-
-	:global(.dark *, .dark *::before, .dark *::after) {
-		cursor:
-			url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iNCIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEiLz4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBvcGFjaXR5PSIwLjYiLz4KPC9zdmc+')
-				16 16,
-			auto !important;
-	}
-
-	:global(button, a, [role='button'], input, textarea, select) {
-		cursor:
-			url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMDczNmZlIiBzdHJva2Utd2lkdGg9IjIiLz4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3MzZmZSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjwvc3ZnPg==')
-				16 16,
-			pointer !important;
-	}
-
-	:global(.dark button, .dark a, .dark [role='button'], .dark input, .dark textarea, .dark select) {
-		cursor:
-			url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iNiIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSIjMDczNmZlIiBzdHJva2Utd2lkdGg9IjIiLz4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3MzZmZSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjwvc3ZnPg==')
-				16 16,
-			pointer !important;
-	}
-
-	:global(::-webkit-scrollbar) {
-		display: none;
-	}
-	:global(html) {
-		-ms-overflow-style: none;
-		scrollbar-width: none;
-	}
-
-	:global(body) {
-		transition: background 0.1s ease;
-		--mouse-x: 50%;
-		--mouse-y: 50%;
-	}
-
-	:global(body:hover) {
-		background: radial-gradient(
-			circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-			rgba(7, 54, 254, 0.02) 0%,
-			transparent 40%
-		);
-	}
-
-	:global(.dark body:hover) {
-		background: radial-gradient(
-			circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-			rgba(7, 54, 254, 0.06) 0%,
-			transparent 40%
-		);
-	}
-</style>
+<!--
+	This route used to carry its own <style> block with a second, diverging copy
+	of the cursor, scrollbar and pointer-gradient rules from app.css. Same
+	selectors, same specificity, both !important, so whichever stylesheet loaded
+	last won and the styling changed between the homepage and every other route.
+	app.css is the single owner now.
+-->
