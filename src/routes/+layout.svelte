@@ -47,7 +47,6 @@
 
 <svelte:head>
 	<link rel="icon" href="/favicon.svg" />
-	<link rel="canonical" href="https://corneliusyoga.vercel.app/" />
 	<link rel="dns-prefetch" href="https://fonts.googleapis.com" />
 	<link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
 	<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
@@ -72,92 +71,21 @@
 		async
 	></script>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" async></script>
-
-	<!-- FAQ Schema for GEO -->
-	<script type="application/ld+json">
-		{
-			"@context": "https://schema.org",
-			"@type": "FAQPage",
-			"mainEntity": [
-				{
-					"@type": "Question",
-					"name": "Who is Cornelius Yoga?",
-					"acceptedAnswer": {
-						"@type": "Answer",
-						"text": "Cornelius Ardhani Yoga Pratama is an Informatics Engineering graduate and IT Development Intern at PT Sumber Alfaria Trijaya Tbk (Alfamart), with portfolio evidence in web development, Android development, teaching assistance, and event leadership."
-					}
-				},
-				{
-					"@type": "Question",
-					"name": "What technologies does Cornelius Yoga use?",
-					"acceptedAnswer": {
-						"@type": "Answer",
-						"text": "His recent portfolio emphasizes SvelteKit, TypeScript, Tailwind CSS, Supabase, PostgreSQL, Redis, Kotlin, Jetpack Compose, MobileNetV2, Laravel, MySQL, Figma, Vercel, and Git."
-					}
-				},
-				{
-					"@type": "Question",
-					"name": "What roles is this portfolio positioned for?",
-					"acceptedAnswer": {
-						"@type": "Answer",
-						"text": "The portfolio is positioned for software and IT development roles, while also presenting operations exposure, teaching, committee leadership, and stakeholder coordination."
-					}
-				},
-				{
-					"@type": "Question",
-					"name": "Where is Cornelius Yoga based?",
-					"acceptedAnswer": {
-						"@type": "Answer",
-						"text": "Cornelius is based in Kudus, Indonesia, and graduated from Satya Wacana Christian University in Salatiga, Central Java."
-					}
-				}
-			]
-		}
-	</script>
-
-	<!-- BreadcrumbList Schema -->
-	<script type="application/ld+json">
-		{
-			"@context": "https://schema.org",
-			"@type": "BreadcrumbList",
-			"itemListElement": [
-				{
-					"@type": "ListItem",
-					"position": 1,
-					"name": "Home",
-					"item": "https://corneliusyoga.vercel.app/"
-				},
-				{
-					"@type": "ListItem",
-					"position": 2,
-					"name": "About",
-					"item": "https://corneliusyoga.vercel.app/#about"
-				},
-				{
-					"@type": "ListItem",
-					"position": 3,
-					"name": "Work",
-					"item": "https://corneliusyoga.vercel.app/#work"
-				},
-				{
-					"@type": "ListItem",
-					"position": 4,
-					"name": "Career",
-					"item": "https://corneliusyoga.vercel.app/#career"
-				}
-			]
-		}
-	</script>
 </svelte:head>
 
 <div class="min-h-screen text-black dark:text-white" style="background-color: var(--page-bg);">
+	<!-- Targets #main-content, not #landing. The landing id exists only on the
+	     homepage, so on the blog listing and every article this link used to point
+	     at nothing. The prerenderer is what surfaced it. -->
 	<a
-		href="#landing"
+		href="#main-content"
 		class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded focus:bg-[#0736fe] focus:px-4 focus:py-2 focus:text-white focus:outline-none"
 	>
 		Skip to main content
 	</a>
-	{@render children?.()}
+	<main id="main-content">
+		{@render children?.()}
+	</main>
 </div>
 
 <style>
