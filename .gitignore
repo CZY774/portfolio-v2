@@ -21,3 +21,20 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Internal source material. Contains non-public Alfamart project detail.
+# Keep local, never commit.
+/kiro
+/pdt picking.txt
+/pdt retur supp.txt
+/so dc pda.txt
+/thumbnail/
+
+# Agent working files. AGENTS.md describes how an agent should behave in this
+# repo and PROGRESS_LOG.md is a session record; neither is project documentation.
+# The global-* files are personal templates, not documentation for this project.
+/AGENTS.md
+/PROGRESS_LOG.md
+/global-agents.md
+/global-architecture.md
+/global-readme.md
