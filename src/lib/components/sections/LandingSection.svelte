@@ -10,14 +10,16 @@
 	<div class="mx-auto max-w-7xl">
 		<div class="grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
 			<div>
-				<h1 class="hero-title mb-12 text-7xl leading-none font-light md:text-8xl lg:text-9xl">
+				<h1
+					class="hero-title mb-12 text-6xl leading-none font-light sm:text-7xl md:text-8xl lg:text-9xl"
+				>
 					<span class="word inline-block">cornelius</span>
 					<span class="word inline-block text-[#0736fe]">yoga</span>
 				</h1>
 				<div class="hero-desc">
 					<p class="mb-12 text-2xl leading-relaxed font-light text-gray-600 dark:text-gray-400">
-						full-stack developer | informatics engineering graduate<br />
-						it development intern at alfamart
+						fullstack developer at codingo, remote from indonesia<br />
+						informatics engineering graduate | ex it development intern at alfamart
 					</p>
 				</div>
 			</div>
@@ -52,15 +54,8 @@
 							href="/Cornelius Yoga_IT CV.pdf"
 							download
 							class="link-hover"
-							aria-label="Download IT CV"
-							onclick={() => track?.('cv_download', { type: 'it' })}>cv it</a
-						>
-						<a
-							href="/Cornelius Yoga_MT CV.pdf"
-							download
-							class="link-hover"
-							aria-label="Download Management Trainee CV"
-							onclick={() => track?.('cv_download', { type: 'management-trainee' })}>cv mt</a
+							aria-label="Download CV"
+							onclick={() => track?.('cv_download')}>cv</a
 						>
 					</div>
 				</div>
