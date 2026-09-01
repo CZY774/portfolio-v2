@@ -42,65 +42,107 @@ body {
 	.section-title {
 		@apply text-6xl font-light md:text-8xl;
 	}
-
-	.will-animate {
-		will-change: transform, opacity;
-	}
 }
 
-/* Hide scrollbar completely */
+/* Thin, theme-aware scrollbar. It used to be hidden outright, which is
+   defensible on a short landing page but leaves long articles with no sense of
+   position or length. */
 ::-webkit-scrollbar {
-	display: none;
+	width: 6px;
+	height: 6px;
+}
+
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	background: rgb(0 0 0 / 0.2);
+	border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: rgb(0 0 0 / 0.35);
+}
+
+:root.dark ::-webkit-scrollbar-thumb {
+	background: rgb(255 255 255 / 0.2);
+}
+
+:root.dark ::-webkit-scrollbar-thumb:hover {
+	background: rgb(255 255 255 / 0.35);
 }
 
 html {
-	-ms-overflow-style: none;
-	scrollbar-width: none;
+	scrollbar-width: thin;
+	scrollbar-color: rgb(0 0 0 / 0.2) transparent;
 }
 
-/* Enhanced custom cursor - better visibility */
-*,
-*::before,
-*::after {
-	cursor:
-		url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iNCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjwvc3ZnPg==')
-			16 16,
-		auto !important;
+html.dark {
+	scrollbar-color: rgb(255 255 255 / 0.2) transparent;
 }
 
-/* Dark mode cursor - high contrast white with thick black border */
-.dark *,
-.dark *::before,
-.dark *::after {
-	cursor:
-		url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=')
-			16 16,
-		auto !important;
-}
+/* Custom cursor.
+   Declared once here and nowhere else: an identical set used to live in
+   +page.svelte with different artwork, so the cursor changed shape between the
+   homepage and every other route.
+   Set on `html` rather than `*`, because `cursor` is inherited. Targeting `*`
+   gives every element its own computed value, which is why spans and svgs
+   nested inside a link used to show the plain dot instead of the pointer.
+   Wrapped in @layer base so Tailwind's own cursor-* utilities still win, and
+   behind a hover/pointer query so touch devices never fetch the data URIs. */
+@layer base {
+	@media (hover: hover) and (pointer: fine) {
+		html {
+			cursor:
+				url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9IjAuMzUiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSI0IiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS41Ii8+PC9zdmc+')
+					16 16,
+				auto;
+		}
 
-/* Hover cursor for interactive elements - distinct and visible */
-button,
-a,
-[role='button'],
-input,
-textarea,
-select {
-	cursor:
-		url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iOCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMDczNmZlIiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSI0IiBmaWxsPSIjMDczNmZlIi8+PC9zdmc+')
-			16 16,
-		pointer !important;
-}
+		/* The old dark variant filled the dot with #000000 on an rgb(3 7 18)
+		   background, so it was effectively invisible. */
+		html.dark {
+			cursor:
+				url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9IjAuMzUiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSI0IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMS41Ii8+PC9zdmc+')
+					16 16,
+				auto;
+		}
 
-.dark button,
-.dark a,
-.dark [role='button'],
-.dark input,
-.dark textarea,
-.dark select {
-	cursor:
-		url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iOCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMDczNmZlIiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSI0IiBmaWxsPSIjMDczNmZlIi8+PC9zdmc+')
-			16 16,
-		pointer !important;
+		button,
+		a,
+		summary,
+		[role='button'] {
+			cursor:
+				url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDczNmZlIiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSI1IiBmaWxsPSIjMDczNmZlIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS41Ii8+PC9zdmc+')
+					16 16,
+				pointer;
+		}
+
+		html.dark button,
+		html.dark a,
+		html.dark summary,
+		html.dark [role='button'] {
+			cursor:
+				url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmM4Y2ZmIiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSI1IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMwNzM2ZmUiIHN0cm9rZS13aWR0aD0iMS41Ii8+PC9zdmc+')
+					16 16,
+				pointer;
+		}
+
+		/* Text entry keeps a real caret. The previous `*` rule wiped this out. */
+		textarea,
+		input:is(
+			[type='text'],
+			[type='email'],
+			[type='password'],
+			[type='search'],
+			[type='url'],
+			[type='tel'],
+			[type='number']
+		) {
+			cursor: text;
+		}
+	}
 }
 
 /* Typography */
@@ -133,7 +175,9 @@ h6 {
 	font-size: 3.5rem;
 	margin-right: 4rem;
 	opacity: 0.6;
-	transition: all 0.3s ease;
+	transition:
+		opacity 0.3s ease,
+		color 0.3s ease;
 	flex-shrink: 0;
 }
 
@@ -167,27 +211,6 @@ h6 {
 	.marquee-track {
 		animation-duration: 100s;
 	}
-}
-
-/* Smooth scrolling with GSAP will override this */
-html.lenis {
-	height: auto;
-}
-
-.lenis.lenis-smooth {
-	scroll-behavior: auto;
-}
-
-.lenis.lenis-smooth [data-lenis-prevent] {
-	overscroll-behavior: contain;
-}
-
-.lenis.lenis-stopped {
-	overflow: hidden;
-}
-
-.lenis.lenis-scrolling iframe {
-	pointer-events: none;
 }
 
 /* Selection */
@@ -261,53 +284,8 @@ a:focus-visible {
 	outline-offset: 2px;
 } */
 
-/* Enhanced loading animations */
-@keyframes fade-in-up {
-	from {
-		opacity: 0;
-		transform: translateY(30px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-
-@keyframes loading-bar {
-	0% {
-		width: 0%;
-	}
-	50% {
-		width: 70%;
-	}
-	100% {
-		width: 100%;
-	}
-}
-
-@keyframes fade-in {
-	from {
-		opacity: 0;
-	}
-	to {
-		opacity: 1;
-	}
-}
-
-.animate-fade-in-up {
-	animation: fade-in-up 0.8s ease-out forwards;
-	opacity: 0;
-}
-
-.animate-loading-bar {
-	animation: loading-bar 2.5s ease-in-out forwards;
-	width: 0%;
-}
-
-.animate-fade-in {
-	animation: fade-in 0.6s ease-out forwards;
-	opacity: 0;
-}
+/* The loader animations that used to live here were a duplicate of the scoped
+   copies inside Loader.svelte, which is the only component that used them. */
 
 /* Enhanced background particles - more subtle */
 canvas {
@@ -327,35 +305,23 @@ body {
 	--mouse-y: 50%;
 }
 
+/* Alpha values taken from the homepage copy of this rule, which is the version
+   that was actually winning on the page and the one that reads as a subtle
+   wash rather than a blue overlay. */
 body:hover {
-	background:
-		radial-gradient(
-			circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-			rgba(7, 54, 254, 0.3) 0%,
-			rgba(7, 54, 254, 0.1) 30%,
-			transparent 60%
-		),
-		radial-gradient(
-			ellipse 800px 400px at var(--mouse-x, 50%) var(--mouse-y, 50%),
-			rgba(7, 54, 254, 0.2) 0%,
-			transparent 40%
-		);
+	background: radial-gradient(
+		circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+		rgb(7 54 254 / 0.02) 0%,
+		transparent 40%
+	);
 }
 
-/* Dark mode hover effect - more intense */
 .dark body:hover {
-	background:
-		radial-gradient(
-			circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-			rgba(7, 54, 254, 0.3) 0%,
-			rgba(7, 54, 254, 0.18) 30%,
-			transparent 60%
-		),
-		radial-gradient(
-			ellipse 600px 300px at var(--mouse-x, 50%) var(--mouse-y, 50%),
-			rgba(7, 54, 254, 0.24) 0%,
-			transparent 50%
-		);
+	background: radial-gradient(
+		circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+		rgb(7 54 254 / 0.06) 0%,
+		transparent 40%
+	);
 }
 
 /* Responsive typography */
@@ -392,7 +358,8 @@ body:hover {
 		scroll-behavior: auto !important;
 	}
 
-	.track {
+	/* The marquee class is `.marquee-track`; `.track` never matched anything. */
+	.marquee-track {
 		animation: none;
 	}
 
@@ -420,81 +387,20 @@ body:hover {
 	}
 }
 
-/* Loading animation */
-@keyframes spin {
-	to {
-		transform: rotate(360deg);
-	}
-}
+/* Removed from here: a hand-written `animate-spin` and manual `group-hover:`
+   opacity rules. Tailwind already ships both, nothing referenced them, and the
+   hand-written versions could only shadow the real utilities. */
 
-.animate-spin {
-	animation: spin 1s linear infinite;
-}
-
-/* Enhanced interactions */
-.group:hover .group-hover\:opacity-100 {
-	opacity: 1;
-}
-
-.group:hover .group-hover\:opacity-0 {
-	opacity: 0;
-}
-
-/* Smooth transitions for all interactive elements */
+/* Interactive elements. Listing the properties explicitly instead of `all`,
+   which forced the browser to watch every animatable property including
+   layout-triggering ones. */
 button,
 a,
 .work-item {
-	transition: all 0.3s ease;
-}
-
-/* Hamburger Menu Animation */
-.hamburger {
-	width: 28px;
-	height: 24px;
-	position: relative;
-	transform: rotate(0deg);
-	transition: 0.3s ease-in-out;
-	cursor: pointer;
-}
-
-.hamburger span {
-	display: block;
-	position: absolute;
-	height: 3px;
-	width: 100%;
-	background: currentColor;
-	border-radius: 2px;
-	opacity: 1;
-	left: 0;
-	transform: rotate(0deg);
-	transition: 0.3s ease-in-out;
-}
-
-.hamburger span:nth-child(1) {
-	top: 0px;
-}
-
-.hamburger span:nth-child(2) {
-	top: 10px;
-}
-
-.hamburger span:nth-child(3) {
-	top: 20px;
-}
-
-.hamburger.active span:nth-child(1) {
-	top: 10px;
-	transform: rotate(135deg);
-}
-
-.hamburger.active span:nth-child(2) {
-	opacity: 0;
-	left: -60px;
-}
-
-.hamburger.active span:nth-child(3) {
-	top: 10px;
-	transform: rotate(-135deg);
+	transition:
+		color 0.3s ease,
+		opacity 0.3s ease,
+		transform 0.3s ease;
 }
 
 /* Enhanced Mobile Menu Animation */
@@ -512,64 +418,6 @@ a,
 	to {
 		opacity: 1;
 		transform: scale(1) translateY(0);
-	}
-}
-
-/* Enhanced work section styling */
-.work-grid-item {
-	opacity: 0;
-	animation: slideUp 0.6s ease-out forwards;
-}
-
-.work-grid-item:nth-child(1) {
-	animation-delay: 0.1s;
-}
-.work-grid-item:nth-child(2) {
-	animation-delay: 0.2s;
-}
-.work-grid-item:nth-child(3) {
-	animation-delay: 0.3s;
-}
-.work-grid-item:nth-child(4) {
-	animation-delay: 0.4s;
-}
-
-@keyframes slideUp {
-	from {
-		opacity: 0;
-		transform: translateY(60px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-
-/* Better mobile responsiveness */
-@media (max-width: 640px) {
-	.hamburger {
-		width: 24px;
-		height: 20px;
-	}
-
-	.hamburger span {
-		height: 2px;
-	}
-
-	.hamburger span:nth-child(2) {
-		top: 8px;
-	}
-
-	.hamburger span:nth-child(3) {
-		top: 16px;
-	}
-
-	.hamburger.active span:nth-child(1) {
-		top: 8px;
-	}
-
-	.hamburger.active span:nth-child(3) {
-		top: 8px;
 	}
 }
 
@@ -592,11 +440,6 @@ a:focus {
 	transform: translateY(20px);
 }
 
-/* Enhanced background gradient overlay */
-.bg-gradient-to-b {
-	background: linear-gradient(to bottom, transparent, rgba(245, 245, 245, 0.5));
-}
-
-.dark .bg-gradient-to-b {
-	background: linear-gradient(to bottom, transparent, rgba(17, 24, 39, 0.5));
-}
+/* Removed from here: overrides of Tailwind's own `.bg-gradient-to-b` utility.
+   Nothing used the class, and had anything used it the override would have
+   replaced the requested gradient with a hardcoded grey one. */
