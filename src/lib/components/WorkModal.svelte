@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import type { WorkItem } from '$lib/data/portfolio';
 	import { sanitizeHTML, sanitizeURL } from '$lib/utils/security';
+	import { workImage } from '$lib/utils/images';
 
 	let {
 		isOpen = $bindable(false),
@@ -69,12 +70,18 @@
 			>
 			{#if content}
 				{#if type === 'image'}
-					<enhanced:img
-						src={sanitizeURL(content.image)}
-						alt={sanitizeHTML(content.title)}
-						class="h-auto max-h-[calc(100dvh-8rem)] w-full object-contain md:max-h-[80vh]"
-						sizes="(min-width: 1024px) 1024px, 100vw"
-					/>
+					<!-- Resolved through the same build-time map as WorkItem. The old
+					     `sanitizeURL(content.image)` passed a runtime string, which the
+					     enhanced-img preprocessor cannot optimise. -->
+					{@const picture = workImage(content.image)}
+					{#if picture}
+						<enhanced:img
+							src={picture}
+							alt={sanitizeHTML(content.title)}
+							class="h-auto max-h-[calc(100dvh-8rem)] w-full object-contain md:max-h-[80vh]"
+							sizes="(min-width: 1024px) 1024px, 100vw"
+						/>
+					{/if}
 				{:else if type === 'video'}
 					<iframe
 						src={sanitizeURL(content.url)}
