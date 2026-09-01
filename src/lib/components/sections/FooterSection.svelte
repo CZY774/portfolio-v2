@@ -36,7 +36,7 @@
 							></path>
 						</svg>
 					</a>
-					<div class="text-sm font-light text-gray-600">kudus, indonesia — 2025</div>
+					<div class="text-sm font-light text-gray-600">kudus, indonesia, 2026</div>
 				</div>
 			</div>
 		</div>
