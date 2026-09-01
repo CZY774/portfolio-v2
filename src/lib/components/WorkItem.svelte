@@ -1,11 +1,32 @@
 <script lang="ts">
 	import type { WorkItem } from '$lib/data/portfolio';
+	import { workImage } from '$lib/utils/images';
 
 	let { work, index, openModal } = $props<{
 		work: WorkItem;
 		index: number;
 		openModal: (content: WorkItem, type: 'image' | 'video') => void;
 	}>();
+
+	const picture = $derived(workImage(work.image));
+
+	// One place decides what an item does, so the title and the call to action
+	// can never disagree about the destination.
+	const href = $derived(
+		(work.type === 'app' || work.type === 'case-study') && work.link ? work.link : undefined
+	);
+	const isExternal = $derived(work.type === 'app');
+	const modalKind = $derived(
+		work.type === 'photo' ? 'image' : work.type === 'video' && work.url ? 'video' : undefined
+	);
+
+	// A portrait screenshot loses most of its content to a 4:3 object-cover crop,
+	// so it is fitted inside the frame instead and the gradient plate shows at
+	// the sides. Sources are measured at build time by enhanced-img.
+	const isPortrait = $derived(picture ? picture.img.h > picture.img.w : false);
+	const mediaClass = $derived(
+		`media h-full w-full ${isPortrait ? 'object-contain' : 'object-cover'}`
+	);
 </script>
 
 <div
@@ -15,23 +36,20 @@
 >
 	<div class="w-full md:w-1/2">
 		<div
-			class="group relative aspect-[4/3] cursor-pointer overflow-hidden bg-gradient-to-br from-[#0736fe]/20 to-[#0736fe]/40 transition-all duration-700 hover:from-[#0736fe]/10 hover:to-[#0736fe]/20"
+			class="media-frame relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-[#0736fe]/20 to-[#0736fe]/40"
+			class:has-image={picture}
 		>
-			<div
-				class="absolute inset-0 flex items-center justify-center bg-[#0736fe]/60 transition-all duration-700 group-hover:bg-[#0736fe]/20"
-			>
-				<span
-					class="text-8xl font-light text-white/40 transition-all duration-700 group-hover:text-white/20"
-				>
+			<div class="tint absolute inset-0 flex items-center justify-center">
+				<span class="numeral text-8xl font-light">
 					{String(index + 1).padStart(2, '0')}
 				</span>
 			</div>
 
-			{#if work.image}
+			{#if picture}
 				<enhanced:img
-					src={work.image}
+					src={picture}
 					alt="{work.title} portfolio preview"
-					class="h-full w-full object-cover opacity-0 transition-opacity duration-700 group-hover:opacity-100"
+					class={mediaClass}
 					sizes="(min-width: 768px) 50vw, 100vw"
 					loading="lazy"
 				/>
@@ -41,11 +59,34 @@
 
 	<div class="w-full space-y-6 md:w-1/2 {index % 2 === 0 ? 'md:pl-8' : 'md:pr-8'}">
 		<div class="space-y-2">
-			<span class="text-sm font-medium tracking-wider text-[#0736fe]">{work.type}</span>
-			<h3
-				class="text-4xl leading-tight font-light transition-colors duration-300 hover:text-[#0736fe]"
+			<span class="text-sm font-medium tracking-wider text-[#0736fe]"
+				>{work.type.replace('-', ' ')}</span
 			>
-				{work.title}
+			<!-- The heading stays a heading; the control lives inside it. The hover
+			     colour used to sit on a bare <h3>, which signalled "clickable" on an
+			     element that could not be clicked or reached by keyboard. -->
+			<h3 class="text-4xl leading-tight font-light">
+				{#if href}
+					<a
+						{href}
+						target={isExternal ? '_blank' : undefined}
+						rel={isExternal ? 'noopener noreferrer' : undefined}
+						data-sveltekit-preload-data={isExternal ? undefined : 'hover'}
+						class="transition-colors duration-300 hover:text-[#0736fe]"
+					>
+						{work.title}
+					</a>
+				{:else if modalKind}
+					<button
+						type="button"
+						onclick={() => openModal(work, modalKind)}
+						class="text-left transition-colors duration-300 hover:text-[#0736fe]"
+					>
+						{work.title}
+					</button>
+				{:else}
+					{work.title}
+				{/if}
 			</h3>
 		</div>
 
@@ -60,6 +101,27 @@
 					class="group inline-flex items-center space-x-2 text-[#0736fe] hover:underline"
 				>
 					<span class="text-lg">view project</span>
+					<svg
+						class="h-5 w-5 transition-transform group-hover:translate-x-1"
+						fill="none"
+						stroke="currentColor"
+						viewBox="0 0 24 24"
+					>
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							stroke-width="2"
+							d="M17 8l4 4m0 0l-4 4m4-4H3"
+						></path>
+					</svg>
+				</a>
+			{:else if work.type === 'case-study' && work.link}
+				<a
+					href={work.link}
+					data-sveltekit-preload-data="hover"
+					class="group inline-flex items-center space-x-2 text-[#0736fe] hover:underline"
+				>
+					<span class="text-lg">read case study</span>
 					<svg
 						class="h-5 w-5 transition-transform group-hover:translate-x-1"
 						fill="none"
@@ -129,5 +191,55 @@
 	.work-item:hover {
 		transform: translateY(-5px);
 		filter: brightness(1.05);
+	}
+
+	/* No artwork: the numbered plate is the whole visual, so it stays strong. */
+	.tint {
+		background-color: rgb(7 54 254 / 0.6);
+		transition: background-color 0.7s ease;
+	}
+
+	.numeral {
+		color: rgb(255 255 255 / 0.4);
+		transition: color 0.7s ease;
+	}
+
+	/* With artwork, the default is the artwork showing. This used to be
+	   opacity-0 with a group-hover reveal and nothing else, which meant every
+	   project image was permanently invisible on touch devices. */
+	.has-image .tint {
+		background-color: rgb(7 54 254 / 0.2);
+	}
+
+	.has-image .numeral {
+		color: rgb(255 255 255 / 0.2);
+	}
+
+	/* Only where hover actually exists does the reveal make sense. */
+	@media (hover: hover) and (pointer: fine) {
+		.has-image .media {
+			opacity: 0;
+			transition: opacity 0.7s ease;
+		}
+
+		.has-image .tint {
+			background-color: rgb(7 54 254 / 0.6);
+		}
+
+		.has-image .numeral {
+			color: rgb(255 255 255 / 0.4);
+		}
+
+		.has-image:hover .media {
+			opacity: 1;
+		}
+
+		.has-image:hover .tint {
+			background-color: rgb(7 54 254 / 0.2);
+		}
+
+		.has-image:hover .numeral {
+			color: rgb(255 255 255 / 0.2);
+		}
 	}
 </style>
