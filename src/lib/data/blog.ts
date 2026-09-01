@@ -9,6 +9,33 @@ export interface BlogPost {
 
 export const posts: BlogPost[] = [
 	{
+		slug: 'building-warehouse-picking-api-alfamart',
+		title: 'building a warehouse picking management api at alfamart',
+		description:
+			'notes on building a flask rest api for warehouse picking operations with a team: postgresql connection pooling, gateway integration for multi-dc sync, and why commit count is a bad way to describe who built what.',
+		date: '2026-07-30',
+		readTime: '11 min',
+		published: true
+	},
+	{
+		slug: 'building-stock-opname-pda-alfamart',
+		title: 'building a stock opname data collection app at alfamart',
+		description:
+			'how i built a full-stack flask web app for warehouse inventory counting on pda devices: zone-based workflows, multilingual support for 5 languages, and the gap between a working app and a production-ready one.',
+		date: '2026-07-30',
+		readTime: '10 min',
+		published: true
+	},
+	{
+		slug: 'building-warehouse-return-system-alfamart',
+		title: 'building a warehouse return processing system at alfamart',
+		description:
+			'a case study on replacing a legacy visual basic pdt application with a flask backend: credential confirmation before finalization, idempotent offline sync, oracle-to-postgresql migration, and what i learned about building for real operations.',
+		date: '2026-07-30',
+		readTime: '14 min',
+		published: true
+	},
+	{
 		slug: 'graduating-into-ai-shaped-job-market',
 		title: 'graduating into an ai-shaped job market',
 		description:
