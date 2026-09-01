@@ -1,3 +1,9 @@
+// Every page in this app is prerendered, so this hook does not run for them:
+// they are served as static files from the CDN. It still runs for anything that
+// stays dynamic, which today is only /sitemap.xml.
+//
+// The security headers below are duplicated in vercel.json, which is what
+// actually covers the prerendered pages. Change one and change the other.
 import type { Handle, RequestEvent } from '@sveltejs/kit';
 
 const rateLimits = new Map<string, { count: number; reset: number }>();
