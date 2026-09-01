@@ -1194,29 +1194,22 @@ function increment() &#123;
 					workers correctly.
 				</p>
 
-				<div
-					class="my-12 overflow-x-auto rounded-lg border border-gray-200 bg-gray-50 p-6 dark:border-gray-700 dark:bg-gray-900"
-				>
-					<pre class="overflow-x-auto text-sm"><code
-							>graph TD
-    A[PDA Device / Browser] -->|HTTPS| B[Gunicorn WSGI]
-    B --> C[Flask App Factory]
-    C --> D[Auth Blueprint]
-    C --> E[Return Flow A: Invoice-Backed]
-    C --> F[Return Flow B: Unilateral]
-    C --> G[LOV Endpoints]
-    C --> H[Barcode Scan + Rate Limit]
-    C --> I[Offline Sync]
-    D --> J[(PostgreSQL)]
-    E --> J
-    F --> J
-    G --> J
-    H --> J
-    H --> K[(Redis)]
-    I --> J
-    D --> K
-    J --> L[Oracle Legacy Tables via psycopg3]</code
-						></pre>
+				<div class="my-12 overflow-x-auto">
+					<button
+						onclick={() =>
+							openImageModal(
+								'/diagrams/retur-supp-architecture.svg',
+								'Warehouse Return System Architecture'
+							)}
+						class="group mx-auto block cursor-zoom-in transition-all hover:scale-[1.01]"
+						aria-label="Enlarge: warehouse return system architecture"
+					>
+						<img
+							src="/diagrams/retur-supp-architecture.svg"
+							alt="Warehouse Return System Architecture"
+							class="mx-auto h-auto w-full rounded-lg bg-white p-8 shadow-lg transition-shadow group-hover:shadow-xl dark:border dark:border-gray-800"
+						/>
+					</button>
 				</div>
 
 				<p>
@@ -1487,28 +1480,19 @@ def get_plu_by_barcode(barcode):
 					database using psycopg2's <code>execute_batch</code> for batch inserts.
 				</p>
 
-				<div
-					class="my-12 overflow-x-auto rounded-lg border border-gray-200 bg-gray-50 p-6 dark:border-gray-700 dark:bg-gray-900"
-				>
-					<pre class="overflow-x-auto text-sm"><code
-							>graph LR
-    A[Flask Backend] -->|Bearer Token| B[Central Gateway API]
-    B -->|Master Data| A
-    B -->|Transaction Sync| A
-    A -->|execute_batch| C[(PostgreSQL)]
-    A -->|Mobile API| D[Picker Mobile App]
-    A -->|Web API| E[Supervisor Desktop]
-
-    subgraph Distribution Centers
-        DC1[DC Type 1]
-        DC2[DC Type 2]
-        DC3[DC Type 3-7]
-    end
-
-    B --- DC1
-    B --- DC2
-    B --- DC3</code
-						></pre>
+				<div class="my-12 overflow-x-auto">
+					<button
+						onclick={() =>
+							openImageModal('/diagrams/picking-gateway.svg', 'Picking API Gateway Integration')}
+						class="group mx-auto block cursor-zoom-in transition-all hover:scale-[1.01]"
+						aria-label="Enlarge: picking api gateway integration"
+					>
+						<img
+							src="/diagrams/picking-gateway.svg"
+							alt="Picking API Gateway Integration"
+							class="mx-auto h-auto w-full rounded-lg bg-white p-8 shadow-lg transition-shadow group-hover:shadow-xl dark:border dark:border-gray-800"
+						/>
+					</button>
 				</div>
 
 				<p>
@@ -1635,27 +1619,22 @@ def get_plu_by_barcode(barcode):
 				</div>
 
 				<h2>system architecture</h2>
-				<div
-					class="my-12 overflow-x-auto rounded-lg border border-gray-200 bg-gray-50 p-6 dark:border-gray-700 dark:bg-gray-900"
-				>
-					<pre class="overflow-x-auto text-sm"><code
-							>graph TD
-    A[PDA Browser] -->|HTTP| B[Flask 2.3.3]
-    B --> C[Auth Blueprint]
-    B --> D[Stock Opname Routes]
-    B --> E[LOV Endpoints]
-    C --> F[(PostgreSQL)]
-    D --> F
-    E --> F
-    B --> G[Jinja2 Templates]
-    G --> H[TailwindCSS v4 + jQuery]
-    F --> I[5 Normalized Tables]
-    I --> I1[so_header]
-    I --> I2[so_detail]
-    I --> I3[so_zona]
-    I --> I4[master_barang]
-    I --> I5[users]</code
-						></pre>
+				<div class="my-12 overflow-x-auto">
+					<button
+						onclick={() =>
+							openImageModal(
+								'/diagrams/stock-opname-architecture.svg',
+								'Stock Opname System Architecture'
+							)}
+						class="group mx-auto block cursor-zoom-in transition-all hover:scale-[1.01]"
+						aria-label="Enlarge: stock opname system architecture"
+					>
+						<img
+							src="/diagrams/stock-opname-architecture.svg"
+							alt="Stock Opname System Architecture"
+							class="mx-auto h-auto w-full rounded-lg bg-white p-8 shadow-lg transition-shadow group-hover:shadow-xl dark:border dark:border-gray-800"
+						/>
+					</button>
 				</div>
 
 				<p>
