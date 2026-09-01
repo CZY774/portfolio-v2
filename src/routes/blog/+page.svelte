@@ -8,6 +8,7 @@
 
 	const posts = getAllPosts();
 	let canvas = $state<HTMLCanvasElement>();
+	let listing = $state<HTMLElement>();
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	let scene: any, camera: any, renderer: any, particles: any;
 	let mouse = $state({ x: 0, y: 0 });
@@ -23,45 +24,56 @@
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		const ScrollTrigger = (window as any).ScrollTrigger;
 
-		if (!gsap || !ScrollTrigger) return;
+		// Everything GSAP creates is scoped to this page, so one revert() on
+		// unmount takes the tweens and their ScrollTriggers with it.
+		let ctx: { revert: () => void } | null = null;
 
-		gsap.registerPlugin(ScrollTrigger);
+		// GSAP comes from a CDN <script async> and may not have arrived yet. This
+		// used to be an early return, which also skipped the Three.js setup below
+		// and silently dropped the particle background whenever the CDN was slow.
+		if (gsap && ScrollTrigger && listing) {
+			gsap.registerPlugin(ScrollTrigger);
 
-		// Hero title animation
-		gsap.from('.blog-title', {
-			duration: 1.2,
-			y: 120,
-			opacity: 0,
-			ease: 'power3.out',
-			delay: 0.2
-		});
+			ctx = gsap.context(() => {
+				// Hero title animation
+				gsap.from('.blog-title', {
+					duration: 1.2,
+					y: 120,
+					opacity: 0,
+					ease: 'power3.out',
+					delay: 0.2
+				});
 
-		gsap.from('.blog-subtitle', {
-			duration: 1,
-			y: 40,
-			opacity: 0,
-			ease: 'power3.out',
-			delay: 0.5
-		});
+				gsap.from('.blog-subtitle', {
+					duration: 1,
+					y: 40,
+					opacity: 0,
+					ease: 'power3.out',
+					delay: 0.5
+				});
 
-		// Post items animation
-		gsap.from('.blog-post', {
-			scrollTrigger: {
-				trigger: '.blog-posts',
-				start: 'top 80%'
-			},
-			duration: 0.8,
-			y: 60,
-			opacity: 0,
-			stagger: 0.2,
-			ease: 'power3.out'
-		});
+				// Post items animation
+				gsap.from('.blog-post', {
+					scrollTrigger: {
+						trigger: '.blog-posts',
+						start: 'top 80%'
+					},
+					duration: 0.8,
+					y: 60,
+					opacity: 0,
+					stagger: 0.2,
+					ease: 'power3.out'
+				});
+			}, listing);
+		}
 
 		// Three.js initialization
+		let idleHandle: number | undefined;
+		let cleanupThree: (() => void) | null = null;
 		const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 		if (!prefersReducedMotion) {
-			requestIdleCallback(
+			idleHandle = requestIdleCallback(
 				() => {
 					// eslint-disable-next-line @typescript-eslint/no-explicit-any
 					const THREE = (window as any).THREE;
@@ -73,6 +85,7 @@
 								camera = threeScene.camera;
 								renderer = threeScene.renderer;
 								particles = threeScene.particles;
+								cleanupThree = threeScene.cleanup;
 								animate();
 							}
 						} catch {
@@ -83,6 +96,15 @@
 				{ timeout: 2000 }
 			);
 		}
+
+		return () => {
+			ctx?.revert();
+			if (idleHandle !== undefined) {
+				cancelIdleCallback(idleHandle);
+			}
+			rafThrottle?.stop();
+			cleanupThree?.();
+		};
 	});
 
 	let rafThrottle: { run: (callback: (delta: number) => void) => void; stop: () => void } | null =
@@ -105,11 +127,15 @@
 	}
 </script>
 
-<SEO />
+<SEO
+	title="Blog - Cornelius Yoga"
+	description="Writing by Cornelius Ardhani Yoga Pratama on warehouse system case studies from Alfamart, SvelteKit, offline-first apps, and on-device machine learning."
+	path="/blog"
+/>
 
 <WebGLBackground bind:canvas />
 
-<div class="min-h-screen bg-white dark:bg-gray-950">
+<div bind:this={listing} class="min-h-screen bg-white dark:bg-gray-950">
 	<div class="mx-auto max-w-5xl px-6 py-32 md:px-12">
 		<!-- Back to Home -->
 		<a
