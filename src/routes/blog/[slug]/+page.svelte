@@ -6,10 +6,20 @@
 	import SEO from '$lib/components/SEO.svelte';
 	import WebGLBackground from '$lib/components/WebGLBackground.svelte';
 	import ImageModal from '$lib/components/ImageModal.svelte';
+	// Static `?enhanced` imports: the preprocessor optimizes these at build time
+	// and gives back a Picture, whose `img.src` is the plain URL the zoom modal
+	// needs. ImageModal renders a bare <img src>, so it cannot take a Picture.
+	import returSepihak from '$lib/assets/work/alfamart-retur-sepihak.png?enhanced';
+	import pickingPdt from '$lib/assets/work/alfamart-picking-pdt.png?enhanced';
+	import soInput from '$lib/assets/work/alfamart-so-input.png?enhanced';
 
 	let { data }: { data: PageData } = $props();
-	const { post } = data;
+	// Derived, not destructured: SvelteKit reuses this component when navigating
+	// between two posts, so a plain `const` would keep showing the first article.
+	const post = $derived(data.post);
 	let canvas = $state<HTMLCanvasElement>();
+	let article = $state<HTMLElement>();
+	let readingProgress = $state(0);
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	let scene: any, camera: any, renderer: any, particles: any;
 	let mouse = $state({ x: 0, y: 0 });
@@ -30,14 +40,21 @@
 	}
 
 	// Placeholder image URL - dynamic based on post slug
-	const heroImage =
+	const heroImage = $derived(
 		post.slug === 'graduating-into-ai-shaped-job-market'
 			? `https://placehold.co/1200x600/0736fe/white?text=Graduating+Into+AI`
 			: post.slug === 'building-czmoney-offline-first'
 				? `https://placehold.co/1200x600/0736fe/white?text=CZMoney`
 				: post.slug === 'why-sveltekit-my-go-to'
 					? `https://placehold.co/1200x600/0736fe/white?text=SvelteKit`
-					: `https://placehold.co/1200x600/0736fe/white?text=TanyaBuah+ML`;
+					: post.slug === 'building-warehouse-return-system-alfamart'
+						? `https://placehold.co/1200x600/0736fe/white?text=Warehouse+Return+System`
+						: post.slug === 'building-warehouse-picking-api-alfamart'
+							? `https://placehold.co/1200x600/0736fe/white?text=Warehouse+Picking+API`
+							: post.slug === 'building-stock-opname-pda-alfamart'
+								? `https://placehold.co/1200x600/0736fe/white?text=Stock+Opname+PDA`
+								: `https://placehold.co/1200x600/0736fe/white?text=TanyaBuah+ML`
+	);
 
 	onMount(() => {
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -45,53 +62,83 @@
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		const ScrollTrigger = (window as any).ScrollTrigger;
 
-		if (!gsap || !ScrollTrigger) return;
+		// Everything GSAP creates goes into a context scoped to this article, so a
+		// single ctx.revert() below kills the tweens and their ScrollTriggers.
+		// Without it, navigating between posts left triggers attached to detached
+		// nodes, and they accumulated for the lifetime of the tab.
+		let ctx: { revert: () => void } | null = null;
 
-		gsap.registerPlugin(ScrollTrigger);
+		// GSAP arrives from a CDN <script async>, so it may not be ready yet.
+		// Skip the animations in that case, but still set up the background below.
+		if (gsap && ScrollTrigger && article) {
+			gsap.registerPlugin(ScrollTrigger);
 
-		// Hero title animation
-		gsap.from('.post-title', {
-			duration: 1.2,
-			y: 120,
-			opacity: 0,
-			ease: 'power3.out',
-			delay: 0.2
-		});
+			ctx = gsap.context(() => {
+				// Hero title animation
+				gsap.from('.post-title', {
+					duration: 1.2,
+					y: 120,
+					opacity: 0,
+					ease: 'power3.out',
+					delay: 0.2
+				});
 
-		gsap.from('.post-meta', {
-			duration: 1,
-			y: 40,
-			opacity: 0,
-			ease: 'power3.out',
-			delay: 0.5
-		});
+				gsap.from('.post-meta', {
+					duration: 1,
+					y: 40,
+					opacity: 0,
+					ease: 'power3.out',
+					delay: 0.5
+				});
 
-		gsap.from('.post-hero-image', {
-			duration: 1,
-			y: 60,
-			opacity: 0,
-			ease: 'power3.out',
-			delay: 0.7
-		});
+				gsap.from('.post-hero-image', {
+					duration: 1,
+					y: 60,
+					opacity: 0,
+					ease: 'power3.out',
+					delay: 0.7
+				});
 
-		// Content sections animation
-		gsap.from('.prose > *', {
-			scrollTrigger: {
-				trigger: '.prose',
-				start: 'top 80%'
-			},
-			duration: 0.8,
-			y: 40,
-			opacity: 0,
-			stagger: 0.1,
-			ease: 'power3.out'
-		});
+				// Content sections animation
+				gsap.from('.prose > *', {
+					scrollTrigger: {
+						trigger: '.prose',
+						start: 'top 80%'
+					},
+					duration: 0.8,
+					y: 40,
+					opacity: 0,
+					stagger: 0.1,
+					ease: 'power3.out'
+				});
+			}, article);
+		}
+
+		// Reading progress. Long-form posts lost their only sense of position when
+		// the scrollbar was hidden; this survives even where the bar is subtle.
+		let progressFrame: number | null = null;
+		function updateProgress() {
+			progressFrame = null;
+			const doc = document.documentElement;
+			const scrollable = doc.scrollHeight - doc.clientHeight;
+			readingProgress = scrollable > 0 ? Math.min(doc.scrollTop / scrollable, 1) : 0;
+		}
+		const onScroll = () => {
+			if (progressFrame === null) {
+				progressFrame = requestAnimationFrame(updateProgress);
+			}
+		};
+		window.addEventListener('scroll', onScroll, { passive: true });
+		window.addEventListener('resize', onScroll, { passive: true });
+		updateProgress();
 
 		// Three.js initialization
+		let idleHandle: number | undefined;
+		let cleanupThree: (() => void) | null = null;
 		const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 		if (!prefersReducedMotion) {
-			requestIdleCallback(
+			idleHandle = requestIdleCallback(
 				() => {
 					// eslint-disable-next-line @typescript-eslint/no-explicit-any
 					const THREE = (window as any).THREE;
@@ -103,6 +150,7 @@
 								camera = threeScene.camera;
 								renderer = threeScene.renderer;
 								particles = threeScene.particles;
+								cleanupThree = threeScene.cleanup;
 								animate();
 							}
 						} catch {
@@ -113,6 +161,20 @@
 				{ timeout: 2000 }
 			);
 		}
+
+		return () => {
+			ctx?.revert();
+			window.removeEventListener('scroll', onScroll);
+			window.removeEventListener('resize', onScroll);
+			if (progressFrame !== null) {
+				cancelAnimationFrame(progressFrame);
+			}
+			if (idleHandle !== undefined) {
+				cancelIdleCallback(idleHandle);
+			}
+			rafThrottle?.stop();
+			cleanupThree?.();
+		};
 	});
 
 	let rafThrottle: { run: (callback: (delta: number) => void) => void; stop: () => void } | null =
@@ -135,11 +197,27 @@
 	}
 </script>
 
-<SEO />
+<SEO
+	title="{post.title} - Cornelius Yoga"
+	description={post.description}
+	path="/blog/{post.slug}"
+	type="article"
+	publishedDate={post.date}
+/>
 
 <WebGLBackground bind:canvas />
 
-<article class="min-h-screen bg-white dark:bg-gray-950">
+<div
+	class="reading-progress"
+	style="transform: scaleX({readingProgress})"
+	role="progressbar"
+	aria-label="Reading progress"
+	aria-valuemin={0}
+	aria-valuemax={100}
+	aria-valuenow={Math.round(readingProgress * 100)}
+></div>
+
+<article bind:this={article} class="min-h-screen bg-white dark:bg-gray-950">
 	<div class="mx-auto max-w-4xl px-6 py-32 md:px-12">
 		<!-- Back to Blog (Top) -->
 		<a
@@ -1063,6 +1141,643 @@ function increment() &#123;
 					that matters.
 				</p>
 			</div>
+		{:else if post.slug === 'building-warehouse-return-system-alfamart'}
+			<div class="prose prose-lg max-w-none">
+				<p class="lead">
+					during my internship at alfamart supply & distribution, i was assigned to replace a legacy
+					visual basic pdt application used by warehouse operators to process supplier returns. what
+					followed was six months of building a flask backend that had to handle real operational
+					constraints: concurrent barcode scanning, credential re-entry before finalization, offline
+					device sync, and a database migration from oracle to postgresql.
+				</p>
+
+				<h2>the problem with the legacy system</h2>
+				<p>
+					the existing vb application was tightly coupled to windows ce pdt devices and an oracle
+					database. it had no web interface, no audit trail, and no way to handle the two distinct
+					return workflows the business needed: invoice-backed returns where operators scan items
+					against a purchase invoice, and unilateral returns where operators retrieve existing
+					pending documents by supplier and license plate. the business wanted a web-based
+					replacement that could run on modern android pda devices with barcode scanners, support
+					multilingual operators, and require operators to re-enter their credentials before any
+					return batch was finalized.
+				</p>
+
+				<p>
+					i was responsible for the entire backend. a teammate handled the html/css/js templates and
+					the internationalization pipeline. the split was clean: backend api contracts were mine,
+					presentation layer was theirs.
+				</p>
+
+				<div class="my-12">
+					<button
+						onclick={() =>
+							openImageModal(returSepihak.img.src, 'Unilateral return pickup screen on the PDT')}
+						class="group mx-auto block cursor-zoom-in transition-all hover:scale-[1.01]"
+						aria-label="Enlarge: unilateral return pickup screen on the PDT"
+					>
+						<enhanced:img
+							src={returSepihak}
+							alt="Unilateral return pickup screen on the PDT"
+							class="mx-auto h-auto w-full rounded-lg shadow-lg transition-shadow group-hover:shadow-xl dark:border dark:border-gray-800"
+							sizes="(min-width: 1024px) 896px, 100vw"
+						/>
+					</button>
+				</div>
+
+				<h2>architecture overview</h2>
+				<p>
+					the backend is a flask 3.x application organized into nine blueprints: authentication, two
+					return flow handlers, list-of-value endpoints for supplier and item lookups, barcode
+					scanning, offline sync, and audit logging. the application uses the factory pattern so the
+					app instance is created at runtime, which made it straightforward to configure gunicorn
+					workers correctly.
+				</p>
+
+				<div
+					class="my-12 overflow-x-auto rounded-lg border border-gray-200 bg-gray-50 p-6 dark:border-gray-700 dark:bg-gray-900"
+				>
+					<pre class="overflow-x-auto text-sm"><code
+							>graph TD
+    A[PDA Device / Browser] -->|HTTPS| B[Gunicorn WSGI]
+    B --> C[Flask App Factory]
+    C --> D[Auth Blueprint]
+    C --> E[Return Flow A: Invoice-Backed]
+    C --> F[Return Flow B: Unilateral]
+    C --> G[LOV Endpoints]
+    C --> H[Barcode Scan + Rate Limit]
+    C --> I[Offline Sync]
+    D --> J[(PostgreSQL)]
+    E --> J
+    F --> J
+    G --> J
+    H --> J
+    H --> K[(Redis)]
+    I --> J
+    D --> K
+    J --> L[Oracle Legacy Tables via psycopg3]</code
+						></pre>
+				</div>
+
+				<p>
+					postgresql is the primary database using psycopg3 with a synchronous connection pool. the
+					pool is initialized in the application factory and reinitialized in gunicorn's
+					<code>post_fork</code> hook. this is not optional: psycopg3's sync pool opens connections in
+					the master process, and if workers inherit those connections after forking, they share broken
+					socket state. the post-fork hook closes and recreates the pool in each worker so every worker
+					has its own clean connections.
+				</p>
+
+				<h2>the finalization confirmation flow</h2>
+				<p>
+					the most operationally critical feature was the finalization step. when an operator
+					finishes scanning a batch of return items, finalizing it is not a single tap. the operator
+					has to enter their username and password again before the batch is committed. it is worth
+					being precise about what this is and what it is not. this is a confirmation step, not a
+					separation of duties control. the same operator who scanned the batch can confirm it with
+					their own credentials, and nobody with higher authority is required to sign off. it is the
+					credential equivalent of an "are you sure" dialog, chosen over a plain confirmation modal
+					because it forces a deliberate pause on an action that cannot be undone.
+				</p>
+
+				<div
+					class="my-12 overflow-x-auto rounded-lg border border-gray-200 bg-gray-50 p-6 dark:border-gray-700 dark:bg-gray-900"
+				>
+					<pre class="overflow-x-auto text-sm"><code
+							>sequenceDiagram
+    participant Op as Operator
+    participant App as Flask Backend
+    participant DB as PostgreSQL
+    participant Redis
+
+    Op->>App: POST /finalize/request (session token)
+    App->>Redis: check rate limit (5/min)
+    Redis-->>App: allowed
+    App->>DB: validate batch completeness
+    DB-->>App: all items scanned
+    App-->>Op: 200 OK, awaiting confirmation
+
+    Op->>App: POST /finalize/confirm (re-entered credentials)
+    App->>Redis: check rate limit (5/min)
+    Redis-->>App: allowed
+    App->>DB: verify credentials
+    DB-->>App: valid
+    App->>DB: BEGIN TRANSACTION
+    App->>DB: update batch status = finalized
+    App->>DB: write audit log entry
+    App->>DB: COMMIT
+    DB-->>App: success
+    App-->>Op: 200 OK, batch finalized</code
+						></pre>
+				</div>
+
+				<p>
+					the finalization endpoint is rate-limited to five attempts per minute using flask-limiter
+					with a redis backend. csrf protection via flask-wtf uses the x-csrftoken header pattern
+					for xhr requests. all scan inputs are sanitized with bleach before being written to the
+					database. every auth event and state change is written to rotating json audit log files
+					using python's rotatingfilehandler.
+				</p>
+
+				<h2>atomic sequential document numbers</h2>
+				<p>
+					each finalized return batch needs a unique sequential document number, generated daily and
+					reset each day. the naive approach of select max + insert breaks under concurrent requests
+					because two workers can read the same max value simultaneously. i solved this with a
+					dedicated sequence table and postgresql's <code>on conflict do update</code> pattern:
+				</p>
+
+				<pre><code class="language-sql"
+						>{`-- sequence table: (date TEXT, last_val INT, PRIMARY KEY(date))
+INSERT INTO doc_sequence (date, last_val)
+VALUES (%(today)s, 1)
+ON CONFLICT (date)
+DO UPDATE SET last_val = doc_sequence.last_val + 1
+RETURNING last_val;`}</code
+					></pre>
+
+				<p>
+					the sequence increment and the batch header insert happen inside the same transaction, so
+					if the header insert fails, the sequence increment rolls back. no gaps, no duplicates, no
+					race conditions.
+				</p>
+
+				<h2>idempotent offline sync</h2>
+				<p>
+					pda devices in a warehouse lose connectivity regularly. operators scan items while
+					offline, and the app queues those scans locally. when connectivity returns, the device
+					replays the queue to the backend's <code>/sync/push</code> endpoint. the problem is that a
+					device might replay the same scan twice if the first request timed out before the server responded.
+				</p>
+
+				<div
+					class="my-12 overflow-x-auto rounded-lg border border-gray-200 bg-gray-50 p-6 dark:border-gray-700 dark:bg-gray-900"
+				>
+					<pre class="overflow-x-auto text-sm"><code
+							>sequenceDiagram
+    participant Device
+    participant App as Flask /sync/push
+    participant DB as PostgreSQL
+
+    Device->>App: POST /sync/push [scan_key, plu, qty, ...]
+    loop for each scan
+        App->>App: compute SHA-256(session_token + plu + trunc(ts, minute))
+        App->>DB: SELECT 1 FROM dedup_log WHERE key = %(key)s
+        alt key not seen
+            DB-->>App: no row
+            App->>DB: INSERT scan + INSERT dedup_log key
+            App-->>Device: accepted
+        else key already processed
+            DB-->>App: row exists
+            App-->>Device: skipped (idempotent)
+        end
+    end</code
+						></pre>
+				</div>
+
+				<p>
+					the deduplication key is a sha-256 hash of the session token, the plu code, and the
+					timestamp truncated to the minute. truncating to the minute means a scan replayed within
+					the same minute window is treated as a duplicate. this is intentional: device clocks
+					drift, and we cannot trust sub-minute precision. first-write-wins is the correct
+					resolution strategy here because the operator physically scanned the item once.
+				</p>
+
+				<h2>oracle to postgresql migration</h2>
+				<p>
+					the legacy hr and master data tables were in oracle. migrating them to postgresql was not
+					just a data dump. oracle uses <code>:name</code> bind parameter syntax; psycopg3 uses
+					<code>%(name)s</code>. every query touching legacy tables had to be refactored. oracle's
+					<code>nvl()</code> becomes <code>coalesce()</code>. oracle's
+					<code>rownum</code> becomes <code>limit</code>. date arithmetic differs. i went through
+					twelve tables and refactored every query systematically, testing each against the
+					postgresql schema before moving on.
+				</p>
+
+				<p>
+					one constraint i inherited was the credential handling of the legacy oracle system. the
+					business required behavioral parity during the transition period, so i kept the existing
+					validation logic rather than changing it mid-migration, and documented hardening it as
+					explicit technical debt for the next phase.
+				</p>
+
+				<h2>containerization and integration testing</h2>
+				<p>
+					the application is containerized with docker and docker-compose, orchestrating the
+					flask/gunicorn service and a redis service. redis uses two separate database indices: one
+					for session storage and one for rate limiting, so a rate limit flush does not affect
+					active sessions.
+				</p>
+
+				<p>
+					i wrote five integration test scripts using the requests library, totaling around 1,900
+					lines. they cover the full workflows: login with locale switching, list-of-value
+					endpoints, draft management, and both finalization flows including the credential
+					confirmation step. these are manual scripts that hit live endpoints with session cookies,
+					not automated unit tests with a ci runner. they were sufficient for validating the api
+					contracts during development, but proper pytest fixtures with a test database are the
+					obvious next step.
+				</p>
+
+				<h2>current status and what comes next</h2>
+				<p>
+					the backend implementation is complete and the project is currently in pre-qa stage. the
+					frontend, built by a teammate, is integrated and functional. the system is not yet in
+					production.
+				</p>
+
+				<p>
+					the things i would address before calling this production-ready: harden credential
+					storage, add pytest-based unit tests for the business logic layer, set up a ci pipeline to
+					run those tests on every push, and write a proper readme since the current one is empty.
+					the security middleware for rate limiting and csrf is active, which is better than the
+					picking system i also worked on during the same internship.
+				</p>
+
+				<h2>what this internship taught me about building for operations</h2>
+				<p>
+					warehouse software is not forgiving. when an operator scans a barcode and the system
+					returns an error, they do not file a bug report. they call someone, work around it, or
+					stop using the system. the credential confirmation exists because a finalized return batch
+					triggers downstream financial processes and cannot be reversed from the app. the
+					idempotent sync exists because connectivity is unreliable and replaying a scan twice would
+					corrupt inventory counts. these are not edge cases. they are the normal operating
+					conditions.
+				</p>
+
+				<p>
+					building for that environment forced me to think about correctness before features. the
+					atomic sequence generation, the deduplication log, the audit trail, the rate limiting on
+					the finalization endpoint: none of these are visible to the user. they are the parts that
+					make the system trustworthy enough to use in a real warehouse. that is the lesson i am
+					taking forward.
+				</p>
+			</div>
+		{:else if post.slug === 'building-warehouse-picking-api-alfamart'}
+			<div class="prose prose-lg max-w-none">
+				<p class="lead">
+					one of the projects i worked on at alfamart supply & distribution was a flask rest api for
+					warehouse picking management, part of the same program that replaced legacy visual basic
+					and oracle systems with flask and postgresql. i built it with a team. this is a case study
+					on what i built, what the team built, and why i am careful about the number people usually
+					reach for when they describe how much of a codebase is theirs.
+				</p>
+
+				<h2>what the system does</h2>
+				<p>
+					the picking management system serves two clients: a mobile app for warehouse pickers who
+					scan items and confirm quantities, and a desktop app for supervisors who monitor real-time
+					picking progress across zones. the backend handles picking sessions, barcode validation,
+					plu lookups, gateway synchronization with multiple distribution centers, and supervisor
+					dashboard data.
+				</p>
+
+				<p>
+					the codebase is approximately 16,000 lines of python, organized with flask blueprints
+					separating the mobile api under <code>/api/mobile</code> and the desktop supervisor
+					dashboard under <code>/api/web</code>. it was built by a team, and by commit count i am
+					the largest contributor. that number carries a caveat that i give in full at the end of
+					this post, because commit count is a weak proxy for how work is actually divided.
+				</p>
+
+				<h2>what i actually built</h2>
+				<p>
+					being precise about contribution matters here. this was a team effort on a migration, not
+					a solo build, so rather than quoting a percentage i would rather name the parts i can
+					point at directly. the three areas where i did substantive work were barcode and plu
+					endpoint development, gateway integration refactoring, and the password hashing
+					improvement.
+				</p>
+
+				<h3>barcode and plu endpoints</h3>
+				<p>
+					i developed several api endpoints for item management in the mobile picking flow. the most
+					used were barcode validation, which checks whether a scanned barcode corresponds to a
+					valid item in the current picking session, and plu lookup, which retrieves item details by
+					plu code. these endpoints are called on every scan, so they needed to be fast and return
+					consistent error responses that the mobile app could handle gracefully.
+				</p>
+
+				<pre><code class="language-python"
+						>{`# simplified plu lookup endpoint
+@mobile_bp.route('/api/mobile/plu/<barcode>', methods=['GET'])
+@login_required
+def get_plu_by_barcode(barcode):
+    conn = get_db_connection()
+    try:
+        with conn.cursor() as cur:
+            cur.execute(
+                "SELECT plu, nama_barang, satuan FROM master_barang WHERE barcode = %s",
+                (barcode,)
+            )
+            row = cur.fetchone()
+            if not row:
+                return jsonify({'error': 'barcode not found'}), 404
+            return jsonify({'plu': row[0], 'nama': row[1], 'satuan': row[2]})
+    finally:
+        conn.close()`}</code
+					></pre>
+
+				<h3>gateway integration</h3>
+				<p>
+					the system needed to synchronize master data and transactions between multiple
+					distribution centers through a centralized gateway api. i refactored several modules to
+					use this gateway pattern instead of direct database connections. the gateway uses bearer
+					token authentication and returns data that the backend then writes to the local postgresql
+					database using psycopg2's <code>execute_batch</code> for batch inserts.
+				</p>
+
+				<div
+					class="my-12 overflow-x-auto rounded-lg border border-gray-200 bg-gray-50 p-6 dark:border-gray-700 dark:bg-gray-900"
+				>
+					<pre class="overflow-x-auto text-sm"><code
+							>graph LR
+    A[Flask Backend] -->|Bearer Token| B[Central Gateway API]
+    B -->|Master Data| A
+    B -->|Transaction Sync| A
+    A -->|execute_batch| C[(PostgreSQL)]
+    A -->|Mobile API| D[Picker Mobile App]
+    A -->|Web API| E[Supervisor Desktop]
+
+    subgraph Distribution Centers
+        DC1[DC Type 1]
+        DC2[DC Type 2]
+        DC3[DC Type 3-7]
+    end
+
+    B --- DC1
+    B --- DC2
+    B --- DC3</code
+						></pre>
+				</div>
+
+				<p>
+					the gateway integration handles 15+ endpoints covering item master data, supplier data,
+					and transaction records. error handling for network failures was important here because
+					the gateway is an external dependency: if it is unavailable, the local system should
+					degrade gracefully rather than crash.
+				</p>
+
+				<h3>password hashing</h3>
+				<p>
+					when i joined, user passwords were stored as plaintext. i implemented bcrypt hashing to
+					replace the plaintext storage. this was a targeted improvement to the authentication flow,
+					not a full security audit. the session management and concurrent login prevention logic
+					was already in place; i only changed how passwords were stored and verified.
+				</p>
+
+				<div class="my-12">
+					<button
+						onclick={() =>
+							openImageModal(pickingPdt.img.src, 'Picking confirmation dialog on the PDT')}
+						class="group mx-auto block cursor-zoom-in transition-all hover:scale-[1.01]"
+						aria-label="Enlarge: picking confirmation dialog on the PDT"
+					>
+						<enhanced:img
+							src={pickingPdt}
+							alt="Picking confirmation dialog on the PDT"
+							class="mx-auto h-auto w-full rounded-lg shadow-lg transition-shadow group-hover:shadow-xl dark:border dark:border-gray-800"
+							sizes="(min-width: 1024px) 896px, 100vw"
+						/>
+					</button>
+				</div>
+
+				<h2>the postgresql connection pool</h2>
+				<p>
+					the system uses a threaded connection pool with a minimum of 5 and maximum of 100
+					connections. this is necessary because multiple pickers work simultaneously across
+					different zones, and each request needs a database connection. the pool is initialized at
+					application startup and connections are returned to the pool after each request. without
+					pooling, each request would open and close a new connection, which is expensive and would
+					not scale to concurrent warehouse operations.
+				</p>
+
+				<h2>what i learned from working in a shared codebase</h2>
+				<p>
+					building something with other people is a different skill from building it alone. you have
+					to read code you did not write, understand decisions you were not in the room for, and
+					make changes that fit the patterns the team already agreed on rather than the patterns you
+					would have picked by yourself. on a migration that pressure is sharper, because the shape
+					of the old visual basic system keeps constraining what the new one is allowed to do. that
+					is closer to how most professional software work actually happens than any project i had
+					built before this.
+				</p>
+
+				<p>
+					the things i would improve if i had more time: the codebase is covered by unit tests
+					written by a teammate, which mattered more than i expected when i was refactoring the
+					gateway modules, because it meant i could change shared code without guessing what i had
+					broken. what i would add on top of that is integration testing for the gateway
+					synchronization path, since that is where failures cross a system boundary and unit tests
+					cannot see them. the security middleware for rate limiting and input sanitization exists
+					in the codebase but is not activated. enabling it would be a straightforward improvement.
+					the session timeout of five minutes is also too short for warehouse workers who move
+					between zones; activity-based renewal or a longer timeout would reduce friction.
+				</p>
+
+				<h2>honest positioning</h2>
+				<p>
+					this was a team project, and i want to be careful about how i describe my share of it. by
+					commit count i am the largest contributor to this repository. i am stating the limitation
+					of that number before anyone else has to: my habit is to commit one file at a time, which
+					i picked up after losing work to a revert once, so my commit count is inflated relative to
+					teammates who batch several files into a single commit. anyone comparing raw commit counts
+					here would overestimate me. what i can say without a caveat is which parts i built, and
+					those are the barcode and plu endpoints, the gateway integration refactor, and the bcrypt
+					migration that replaced plaintext password storage. the rest was built with teammates. the
+					value of this project for me is not a percentage. it is that i worked in a real migration
+					with a complex codebase, professional tooling including docker and gcp ci/cd, and business
+					requirements that came from actual warehouse operations.
+				</p>
+			</div>
+		{:else if post.slug === 'building-stock-opname-pda-alfamart'}
+			<div class="prose prose-lg max-w-none">
+				<p class="lead">
+					another project i built during my internship at alfamart supply & distribution was a web
+					application for stock opname data collection. warehouse staff use pda devices to count
+					inventory across zones. like the other two systems i worked on, this was part of the same
+					migration program moving warehouse tooling off legacy visual basic and oracle onto flask
+					and postgresql. this is a case study on building a full-stack flask app for that workflow,
+					and what the gap looks like between a working app and a production-ready one.
+				</p>
+
+				<h2>the workflow</h2>
+				<p>
+					stock opname is the process of physically counting all items in a warehouse to verify
+					inventory records. at alfamart distribution centers, this happens periodically across
+					zones. operators log in, select the stock opname date, choose their assigned zone, and
+					then walk through the racks entering quantities for each item. when a zone is complete,
+					they finalize it. a supervisor can then review and finalize the entire stock opname
+					session.
+				</p>
+
+				<p>
+					the application needed to support this multi-stage workflow: items start as unprocessed
+					(flag_ptl null), move to processed (flag_ptl = 1) when an operator enters a quantity, and
+					become finalized (flag_ptl = 2) when the zone is closed. the backend enforces that all
+					items in a zone must be at flag_ptl = 1 before the zone can be finalized to flag_ptl = 2.
+					this prevents partial finalization.
+				</p>
+
+				<div class="my-12">
+					<button
+						onclick={() => openImageModal(soInput.img.src, 'Item count entry screen on the PDA')}
+						class="group mx-auto block cursor-zoom-in transition-all hover:scale-[1.01]"
+						aria-label="Enlarge: item count entry screen on the PDA"
+					>
+						<enhanced:img
+							src={soInput}
+							alt="Item count entry screen on the PDA"
+							class="mx-auto h-auto w-full rounded-lg shadow-lg transition-shadow group-hover:shadow-xl dark:border dark:border-gray-800"
+							sizes="(min-width: 1024px) 896px, 100vw"
+						/>
+					</button>
+				</div>
+
+				<h2>system architecture</h2>
+				<div
+					class="my-12 overflow-x-auto rounded-lg border border-gray-200 bg-gray-50 p-6 dark:border-gray-700 dark:bg-gray-900"
+				>
+					<pre class="overflow-x-auto text-sm"><code
+							>graph TD
+    A[PDA Browser] -->|HTTP| B[Flask 2.3.3]
+    B --> C[Auth Blueprint]
+    B --> D[Stock Opname Routes]
+    B --> E[LOV Endpoints]
+    C --> F[(PostgreSQL)]
+    D --> F
+    E --> F
+    B --> G[Jinja2 Templates]
+    G --> H[TailwindCSS v4 + jQuery]
+    F --> I[5 Normalized Tables]
+    I --> I1[so_header]
+    I --> I2[so_detail]
+    I --> I3[so_zona]
+    I --> I4[master_barang]
+    I --> I5[users]</code
+						></pre>
+				</div>
+
+				<p>
+					the stack is flask 2.3.3 with jinja2 templates, tailwindcss v4 for the frontend, jquery
+					for dom manipulation, and postgresql with psycopg2 connection pooling. the application is
+					approximately 2,900 lines of python across routes, models, and configuration. the
+					application code was a solo build: every commit in the repository is mine. the docker
+					setup that exists today came later and from someone else, which i cover at the end.
+				</p>
+
+				<h2>the multilingual requirement</h2>
+				<p>
+					alfamart distribution centers employ workers from multiple countries. the application
+					needed to support five languages: english, indonesian, bengali, tagalog, and vietnamese. i
+					built a custom internationalization system using flask middleware and json translation
+					files. the language selection is stored in the session and persists across requests. the
+					translation engine covers 150+ strings across all templates.
+				</p>
+
+				<pre><code class="language-python"
+						>{`# simplified i18n middleware
+def get_translation(key, lang=None):
+    if lang is None:
+        lang = session.get('lang', 'id')
+    translations = load_translations(lang)
+    return translations.get(key, key)  # fallback to key if missing
+
+@app.before_request
+def set_language():
+    if 'lang' in request.args:
+        session['lang'] = request.args['lang']`}</code
+					></pre>
+
+				<p>
+					the fallback to the key string is intentional: if a translation is missing, the operator
+					sees the key name rather than an empty string or an error. this made it easier to identify
+					missing translations during testing.
+				</p>
+
+				<h2>the finalization validation problem</h2>
+				<p>
+					the most technically interesting part was the zone finalization check. before a zone can
+					be finalized, every item in that zone must have been counted (flag_ptl = 1). the naive
+					approach of checking this in application code is unreliable under concurrent access: two
+					requests could both pass the check and both attempt to finalize. i pushed the validation
+					into the database:
+				</p>
+
+				<pre><code class="language-sql"
+						>{`-- check all items in zone are processed before finalizing
+SELECT COUNT(*) as unprocessed
+FROM so_detail
+WHERE so_id = %(so_id)s
+  AND zona = %(zona)s
+  AND (flag_ptl IS NULL OR flag_ptl = 0);
+
+-- only proceed if unprocessed = 0`}</code
+					></pre>
+
+				<p>
+					parameterized queries are used throughout the application to prevent sql injection. this
+					is not optional for a system where operators are entering arbitrary text into quantity
+					fields.
+				</p>
+
+				<h2>what is missing and why it matters</h2>
+				<p>
+					this application works. operators can log in, count items, and finalize zones. but there
+					are gaps that matter for production use.
+				</p>
+
+				<p>
+					the first is credential storage, which is not hardened to a standard i would choose. i
+					want to be accurate about why, because this one is not a shortcut i took. the
+					specification i was given called for it, and i raised the question early, asking whether
+					credentials should be hashed rather than stored and compared directly. the answer was to
+					keep the existing behaviour. i implemented what was specified. i would still argue the
+					other way if the question came up again, and i would want that argument settled before the
+					system handles real credentials in production, but the decision was not mine to make.
+				</p>
+
+				<p>
+					there are also no automated tests. the application was tested manually during development,
+					but there are no pytest tests for the business logic. the finalization validation, the
+					language switching, the connection pool behavior under concurrent requests: none of these
+					have automated coverage. adding pytest with a test database fixture would be the first
+					thing i would do before moving this toward production.
+				</p>
+
+				<p>
+					on infrastructure i should be clear about what is mine and what is not. during development
+					i ran the application with <code>flask run</code> or gunicorn directly and did not containerize
+					it. docker was added later by my mentor, because our team did not have deployment access and
+					that part sat outside what we could do ourselves. so the system is containerized today, but
+					that is not my work and i will not claim it. there is still no ci/cd pipeline, and adding one
+					to run tests on every push would be the next infrastructure step.
+				</p>
+
+				<h2>what i learned</h2>
+				<p>
+					building this application taught me that the gap between "it works on my machine" and "it
+					is ready for production" is not primarily about features. it is about the things that are
+					invisible when everything goes right: password security, test coverage, deployment
+					reproducibility, and error handling for edge cases that only appear under real usage.
+				</p>
+
+				<p>
+					the multilingual requirement was also a useful constraint. supporting five languages
+					forces you to separate content from presentation in a way that single-language
+					applications do not require. every string has to be externalized. every template has to be
+					written without hardcoded text. that discipline makes the codebase cleaner even for the
+					parts that are not related to translation.
+				</p>
+
+				<p>
+					the stock opname workflow is also a good example of how business logic shapes technical
+					decisions. the three-state flag system (null, 1, 2) exists because the business has three
+					distinct operational states that need to be tracked and enforced. the database validation
+					before finalization exists because partial finalization would corrupt inventory records.
+					understanding why those constraints exist made it easier to implement them correctly.
+				</p>
+			</div>
 		{/if}
 
 		<!-- Back to Blog -->
@@ -1094,6 +1809,20 @@ function increment() &#123;
 <ImageModal bind:open={modalOpen} src={modalSrc} alt={modalAlt} />
 
 <style>
+	/* Scaled from the left rather than animating width, so it stays on the
+	   compositor and never triggers layout while scrolling. */
+	.reading-progress {
+		position: fixed;
+		top: 0;
+		left: 0;
+		z-index: 60;
+		height: 3px;
+		width: 100%;
+		transform-origin: left;
+		background-color: #0736fe;
+		will-change: transform;
+	}
+
 	.prose {
 		color: rgb(107 114 128);
 	}
