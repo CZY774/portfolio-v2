@@ -16,18 +16,19 @@
 					close to real user needs.
 				</p>
 			</div>
-			<div class="relative overflow-hidden lg:col-span-2">
-				<div
-					class="pointer-events-none absolute inset-y-0 left-0 z-10 w-32 bg-gradient-to-r from-white dark:from-gray-950"
-				></div>
+			<div class="lg:col-span-2">
 				<div class="marquee-container">
 					<div class="marquee-track">
-						{#each techStack as tech (tech + '-1')}
-							<i class="{tech} tech-icon"></i>
-						{/each}
-						{#each techStack as tech (tech + '-2')}
-							<i class="{tech} tech-icon"></i>
-						{/each}
+						<div class="marquee-copy">
+							{#each techStack as tech (tech + '-1')}
+								<i class="{tech} tech-icon"></i>
+							{/each}
+						</div>
+						<div class="marquee-copy" aria-hidden="true">
+							{#each techStack as tech (tech + '-2')}
+								<i class="{tech} tech-icon"></i>
+							{/each}
+						</div>
 					</div>
 				</div>
 			</div>
