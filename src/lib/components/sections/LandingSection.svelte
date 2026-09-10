@@ -36,13 +36,13 @@
 							href="https://github.com/CZY774"
 							class="link-hover"
 							aria-label="Visit GitHub profile"
-							onclick={() => track?.('social_click', { platform: 'github' })}>github</a
+							onclick={() => track?.('social_click', { platform: 'github' })}>gh</a
 						>
 						<a
 							href="https://www.linkedin.com/in/cornelius-yoga-783b6a291/"
 							class="link-hover"
 							aria-label="Visit LinkedIn profile"
-							onclick={() => track?.('social_click', { platform: 'linkedin' })}>linkedin</a
+							onclick={() => track?.('social_click', { platform: 'linkedin' })}>li</a
 						>
 						<a
 							href="https://youtube.com/@CZY774"
