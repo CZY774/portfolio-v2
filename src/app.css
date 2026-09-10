@@ -162,6 +162,10 @@ h6 {
 	width: 100%;
 	overflow: hidden;
 	white-space: nowrap;
+	/* Both edges, so icons enter as softly as they leave. Replaces a one-sided
+	   gradient overlay that also had to know the page background colour. */
+	-webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+	mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
 }
 
 .marquee-track {
@@ -171,13 +175,16 @@ h6 {
 	will-change: transform;
 }
 
+/* The track holds two identical copies, so -50% lands exactly on the second. */
+.marquee-copy {
+	display: inline-flex;
+	align-items: center;
+}
+
 .tech-icon {
 	font-size: 3.5rem;
 	margin-right: 4rem;
 	opacity: 0.6;
-	transition:
-		opacity 0.3s ease,
-		color 0.3s ease;
 	flex-shrink: 0;
 }
 
@@ -196,20 +203,12 @@ h6 {
 		font-size: 2.5rem;
 		margin-right: 3rem;
 	}
-
-	.marquee-track {
-		animation-duration: 80s;
-	}
 }
 
 @media (max-width: 480px) {
 	.tech-icon {
 		font-size: 2rem;
 		margin-right: 2rem;
-	}
-
-	.marquee-track {
-		animation-duration: 100s;
 	}
 }
 
@@ -358,9 +357,23 @@ body:hover {
 		scroll-behavior: auto !important;
 	}
 
-	/* The marquee class is `.marquee-track`; `.track` never matched anything. */
+	/* Freezing the track alone stranded 20 of the 23 icons behind the edge mask with
+	   no way to reach them. Drop the duplicate copy, drop the mask, and let the one
+	   remaining row scroll by hand instead. Wrapping was measured and rejected: at a
+	   120px pitch in a 448px column it becomes eight rows and about 450px tall. */
+	.marquee-container {
+		overflow-x: auto;
+		-webkit-mask-image: none;
+		mask-image: none;
+	}
+
 	.marquee-track {
 		animation: none;
+		will-change: auto;
+	}
+
+	.marquee-copy[aria-hidden='true'] {
+		display: none;
 	}
 
 	canvas {
