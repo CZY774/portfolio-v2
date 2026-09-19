@@ -141,11 +141,11 @@ export const works: Works = {
 
 export const career = [
 	{
-		institution: 'Codingo Assignments Pte. Ltd.',
+		institution: 'Codingo Singapore',
 		date: 'Jul 2026 - Present',
 		role: 'Freelance Fullstack Developer',
 		achievement:
-			'Remote fullstack engagement with a Singapore-based software company, with project detail covered by NDA'
+			'Remote client delivery for a Singapore-based company: a full-stack expense tracking web app with Next.js and Supabase, plus Python data processing and Power BI reporting'
 	},
 	{
 		institution: 'PT Sumber Alfaria Trijaya Tbk (Alfamart)',
