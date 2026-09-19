@@ -9,11 +9,11 @@
 		<div class="animate-in mb-32 grid grid-cols-1 items-center gap-16 lg:grid-cols-5">
 			<div class="lg:col-span-3">
 				<p class="text-xl leading-relaxed font-light text-gray-600 dark:text-gray-400">
-					i am a fullstack developer working remotely with codingo assignments pte. ltd. in
-					singapore, and an informatics engineering graduate with a 3.93 gpa. before that i built
-					internal warehouse systems during an internship at alfamart supply & distribution. my work
-					focuses on backend engineering, operational workflows, and digital products that stay
-					close to real user needs.
+					i am a fullstack developer working remotely with codingo singapore, and an informatics
+					engineering graduate with a 3.93 gpa. before that i built internal warehouse systems
+					during an internship at alfamart supply & distribution. my work focuses on backend
+					engineering, operational workflows, and digital products that stay close to real user
+					needs.
 				</p>
 			</div>
 			<div class="lg:col-span-2">
