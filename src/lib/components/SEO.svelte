@@ -4,7 +4,7 @@
 
 	let {
 		title = 'Cornelius Yoga - Fullstack Developer Portfolio',
-		description = 'Portfolio of Cornelius Ardhani Yoga Pratama, a fullstack developer working remotely with Codingo Singapore and previously an IT Development Intern at Alfamart. Focused on software delivery, operational workflows, teaching, and leadership evidence.',
+		description = 'Portfolio of Cornelius Ardhani Yoga Pratama, an application developer at Polytron Indonesia and a freelance fullstack developer with Codingo Singapore, previously an IT Development Intern at Alfamart. Focused on software delivery, operational workflows, teaching, and leadership evidence.',
 		// Site-root-relative path of this page. Every route passes its own, because
 		// a canonical hardcoded to "/" tells search engines that each article is a
 		// duplicate of the homepage, which keeps them out of the index entirely.
@@ -67,7 +67,7 @@
 	<meta name="description" content={description} />
 	<meta
 		name="keywords"
-		content="cornelius yoga, cornelius ardhani yoga pratama, fullstack developer indonesia, freelance fullstack developer, codingo singapore, it development intern alfamart, sveltekit developer, laravel developer, kotlin android developer, informatics engineering uksw, supply distribution intern, digital operations portfolio"
+		content="cornelius yoga, cornelius ardhani yoga pratama, application developer polytron, polytron indonesia, fullstack developer indonesia, freelance fullstack developer, codingo singapore, it development intern alfamart, sveltekit developer, laravel developer, kotlin android developer, informatics engineering uksw, supply distribution intern, digital operations portfolio"
 	/>
 	<link rel="canonical" href={canonical} />
 
@@ -100,13 +100,20 @@
 			"alternateName": ["Cornelius Yoga", "CZY"],
 			"url": "https://corneliusyoga.vercel.app",
 			"image": "https://corneliusyoga.vercel.app/images/website-12.png",
-			"jobTitle": "Fullstack Developer",
-			"worksFor": {
-				"@type": "Organization",
-				"name": "Codingo Singapore",
-				"url": "https://www.codingo.sg/"
-			},
-			"description": "Informatics Engineering graduate working as a fullstack developer, with portfolio evidence in software delivery, Android machine learning, internal system modernization, teaching assistance, and event leadership.",
+			"jobTitle": "Application Developer",
+			"worksFor": [
+				{
+					"@type": "Organization",
+					"name": "Polytron Indonesia",
+					"url": "https://polytron.co.id/"
+				},
+				{
+					"@type": "Organization",
+					"name": "Codingo Singapore",
+					"url": "https://www.codingo.sg/"
+				}
+			],
+			"description": "Informatics Engineering graduate working as an application developer and a freelance fullstack developer, with portfolio evidence in software delivery, Android machine learning, internal system modernization, teaching assistance, and event leadership.",
 			"alumniOf": {
 				"@type": "EducationalOrganization",
 				"name": "Satya Wacana Christian University",
@@ -120,7 +127,7 @@
 			},
 			"sameAs": [
 				"https://github.com/CZY774",
-				"https://www.linkedin.com/in/cornelius-yoga-783b6a291/",
+				"https://www.linkedin.com/in/corneliusyoga/",
 				"https://www.instagram.com/corneliusyoga",
 				"https://www.youtube.com/@CZY774"
 			],
