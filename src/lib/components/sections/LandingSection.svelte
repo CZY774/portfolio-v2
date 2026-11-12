@@ -18,7 +18,7 @@
 				</h1>
 				<div class="hero-desc">
 					<p class="mb-12 text-2xl leading-relaxed font-light text-gray-600 dark:text-gray-400">
-						fullstack developer at codingo, remote from indonesia<br />
+						application developer at polytron | freelance fullstack at codingo<br />
 						informatics engineering graduate | ex it development intern at alfamart
 					</p>
 				</div>
@@ -39,7 +39,7 @@
 							onclick={() => track?.('social_click', { platform: 'github' })}>gh</a
 						>
 						<a
-							href="https://www.linkedin.com/in/cornelius-yoga-783b6a291/"
+							href="https://www.linkedin.com/in/corneliusyoga/"
 							class="link-hover"
 							aria-label="Visit LinkedIn profile"
 							onclick={() => track?.('social_click', { platform: 'linkedin' })}>li</a
