@@ -141,6 +141,13 @@ export const works: Works = {
 
 export const career = [
 	{
+		institution: 'Polytron Indonesia',
+		date: 'Nov 2026 - Present',
+		role: 'Application Developer',
+		achievement:
+			"Enterprise Application team: developing and maintaining internal applications that support Polytron's business operations"
+	},
+	{
 		institution: 'Codingo Singapore',
 		date: 'Jul 2026 - Present',
 		role: 'Freelance Fullstack Developer',
