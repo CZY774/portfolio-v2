@@ -146,4 +146,4 @@ this repository and the expected branch.
 
 - Portfolio: [corneliusyoga.vercel.app](https://corneliusyoga.vercel.app)
 - GitHub: [github.com/CZY774](https://github.com/CZY774)
-- LinkedIn: [linkedin.com/in/cornelius-yoga-783b6a291](https://www.linkedin.com/in/cornelius-yoga-783b6a291)
+- LinkedIn: [linkedin.com/in/corneliusyoga](https://www.linkedin.com/in/corneliusyoga)
