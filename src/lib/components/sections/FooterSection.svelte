@@ -1,3 +1,7 @@
+<script lang="ts">
+	const year = new Date().getFullYear();
+</script>
+
 <footer id="footer" class="section relative z-10 bg-black px-8 py-32 text-white">
 	<div class="container mx-auto max-w-7xl">
 		<div class="grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
@@ -36,7 +40,7 @@
 							></path>
 						</svg>
 					</a>
-					<div class="text-sm font-light text-gray-600">kudus, indonesia, 2026</div>
+					<div class="text-sm font-light text-gray-600">kudus, indonesia, {year}</div>
 				</div>
 			</div>
 		</div>
