@@ -96,8 +96,8 @@ and career entries; `src/lib/data/blog.ts` for post metadata; and
 - Several values are unchecked strings that fail silently: a work item's `image`, and the
   `path` every route must pass to `<SEO />`. A wrong `image` renders an item with no artwork;
   a missing `path` canonicalizes the page to the site root and removes it from search
-  results. Role, employment dates, and the footer year are likewise kept in agreement by
-  hand. See the Content model and Search sections of ARCHITECTURE.md.
+  results. Role and employment dates are likewise kept in agreement by hand, across
+  `SEO.svelte`, the hero and about sections, and the career entries in `portfolio.ts`.
 - The site runs on a `vercel.app` subdomain, which carries no domain authority of its own.
 
 ## Non-Scope
@@ -108,28 +108,23 @@ and career entries; `src/lib/data/blog.ts` for post metadata; and
 
 ## Known Review Items
 
-- The Alfamart screenshots in `src/lib/assets/work/` are temporary. Two of them contain
-  unredacted operational data and must be replaced with redacted versions before the site is
-  presented to anyone.
-- The diagrams in `static/diagrams/` have been recoloured to the site palette in place, but
-  their labels still sit in `foreignObject`, which a browser does not draw when the SVG is
-  loaded through an `<img>`. Unconfirmed in a browser at the time of writing. The pixel
-  dimensions were also added by hand and are lost on any re-export. See ARCHITECTURE.md.
+- The diagrams in `static/diagrams/` need pixel `width` and `height` on their root element.
+  A Mermaid export writes `width="100%"` instead, which collapses the diagram to a blank box
+  when loaded through an `<img>`, so that fix must be reapplied after any re-export.
 - Blog bodies should be reread for unsupported numeric claims before being used as hiring
   material.
 - FAQPage structured data was removed because its questions and answers were never rendered
   on the page. Reinstate the markup only after the content is visible.
 - After deploying, resubmit `sitemap.xml` in Search Console and request indexing for the blog
   URLs, which were canonicalized away until this change.
-- Confirm the `vercel.json` headers reached production with
-  `curl -sI https://corneliusyoga.vercel.app/`. They are applied by Vercel's edge rather than
-  by anything in the build output, so no local command observes them.
 
 ## Claim Discipline
 
 Verified by running: `npm run check` (0 errors, 0 warnings), `npm run lint` (clean),
 `npm run build` (succeeds, adapter stage included), and inspection of the build output
-confirming that `<picture>` elements and AVIF and WebP variants are emitted.
+confirming that `<picture>` elements and AVIF and WebP variants are emitted. The five
+security headers in `vercel.json` were confirmed on production with
+`curl -sI https://corneliusyoga.vercel.app/` on 2026-11-13.
 
 Asserted but not tested: rendering, hover, and keyboard behavior in a real browser; Lighthouse
 and Core Web Vitals figures, which are not published anywhere in this repository.
