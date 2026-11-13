@@ -35,6 +35,8 @@ vite.config.ts.timestamp-*
 # The global-* files are personal templates, not documentation for this project.
 /AGENTS.md
 /PROGRESS_LOG.md
+# ARCHITECTURE.md is kept local by the maintainer's choice (2026-11-13).
+/ARCHITECTURE.md
 /global-agents.md
 /global-architecture.md
 /global-readme.md
