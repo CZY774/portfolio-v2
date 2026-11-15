@@ -97,7 +97,8 @@ and career entries; `src/lib/data/blog.ts` for post metadata; and
   `path` every route must pass to `<SEO />`. A wrong `image` renders an item with no artwork;
   a missing `path` canonicalizes the page to the site root and removes it from search
   results. Role and employment dates are likewise kept in agreement by hand, across
-  `SEO.svelte`, the hero and about sections, and the career entries in `portfolio.ts`.
+  `SEO.svelte`, the hero and about sections, the career entries in `portfolio.ts`, and the
+  downloadable CV.
 - The site runs on a `vercel.app` subdomain, which carries no domain authority of its own.
 
 ## Non-Scope
@@ -115,8 +116,9 @@ and career entries; `src/lib/data/blog.ts` for post metadata; and
   material.
 - FAQPage structured data was removed because its questions and answers were never rendered
   on the page. Reinstate the markup only after the content is visible.
-- After deploying, resubmit `sitemap.xml` in Search Console and request indexing for the blog
-  URLs, which were canonicalized away until this change.
+- After deploying, resubmit `sitemap.xml` in Search Console and request indexing for the
+  homepage and the blog URLs. The blog URLs were canonicalized to the homepage until the
+  per-route SEO change of 2026-08-13.
 
 ## Claim Discipline
 
