@@ -18,8 +18,7 @@
 				</h1>
 				<div class="hero-desc">
 					<p class="mb-12 text-2xl leading-relaxed font-light text-gray-600 dark:text-gray-400">
-						application developer at polytron | freelance fullstack at codingo<br />
-						informatics engineering graduate | ex it development intern at alfamart
+						application developer at polytron indonesia
 					</p>
 				</div>
 			</div>
