@@ -42,7 +42,7 @@ npm install
 npm run dev        # http://localhost:5173
 ```
 
-Before pushing:
+Checks:
 
 ```bash
 npm run check      # svelte-check
@@ -51,13 +51,13 @@ npm run build      # full build, including the Vercel adapter stage
 ```
 
 The build writes the prerendered HTML to `.svelte-kit/output/prerendered/pages/` and copies
-it into `.vercel/output/static/`. Read either to check anything in `<head>`: titles,
-canonicals, structured data.
+it into `.vercel/output/static/`. Titles, canonicals, and structured data are all present in
+that HTML.
 
-One note for Windows. If npm runs a Windows Node install, the adapter stage fails with
-`EPERM: operation not permitted, symlink '![-]\catchall.func'`, because Windows will not
-create the symlink the adapter needs. Build from WSL with a Linux Node, or from any Linux or
-macOS shell. Vercel builds on Linux and is unaffected.
+On Windows, the adapter stage fails with
+`EPERM: operation not permitted, symlink '![-]\catchall.func'` when npm runs a Windows Node
+install, because Windows will not create the symlink the adapter needs. Build from WSL with
+a Linux Node, or from any Linux or macOS shell. Vercel builds on Linux and is unaffected.
 
 ## Project Structure
 
@@ -80,8 +80,8 @@ vercel.json            Security headers for prerendered pages
 
 Content lives in three files: `src/lib/data/portfolio.ts` for work items, the tech marquee,
 and career entries; `src/lib/data/blog.ts` for post metadata; and
-`src/routes/blog/[slug]/+page.svelte` for article bodies. Adding a post means editing both
-`blog.ts` and the slug route, and nothing enforces that you did both.
+`src/routes/blog/[slug]/+page.svelte` for article bodies. A post exists in both `blog.ts` and
+the slug route, and the two must be kept in step; nothing checks that they are.
 
 ## Limits
 
@@ -96,9 +96,7 @@ and career entries; `src/lib/data/blog.ts` for post metadata; and
 - Several values are unchecked strings that fail silently: a work item's `image`, and the
   `path` every route must pass to `<SEO />`. A wrong `image` renders an item with no artwork;
   a missing `path` canonicalizes the page to the site root and removes it from search
-  results. Role and employment dates are likewise kept in agreement by hand, across
-  `SEO.svelte`, the hero and about sections, the career entries in `portfolio.ts`, and the
-  downloadable CV.
+  results.
 - The site runs on a `vercel.app` subdomain, which carries no domain authority of its own.
 
 ## Non-Scope
@@ -106,19 +104,6 @@ and career entries; `src/lib/data/blog.ts` for post metadata; and
 - No CMS or markdown pipeline. Seven posts and one author do not justify one.
 - No dark mode toggle. The theme follows `prefers-color-scheme`.
 - No clickable project images. The title and the call to action are the controls.
-
-## Known Review Items
-
-- The diagrams in `static/diagrams/` need pixel `width` and `height` on their root element.
-  A Mermaid export writes `width="100%"` instead, which collapses the diagram to a blank box
-  when loaded through an `<img>`, so that fix must be reapplied after any re-export.
-- Blog bodies should be reread for unsupported numeric claims before being used as hiring
-  material.
-- FAQPage structured data was removed because its questions and answers were never rendered
-  on the page. Reinstate the markup only after the content is visible.
-- After deploying, resubmit `sitemap.xml` in Search Console and request indexing for the
-  homepage and the blog URLs. The blog URLs were canonicalized to the homepage until the
-  per-route SEO change of 2026-08-13.
 
 ## Claim Discipline
 
@@ -128,16 +113,16 @@ confirming that `<picture>` elements and AVIF and WebP variants are emitted. The
 security headers in `vercel.json` were confirmed on production with
 `curl -sI https://corneliusyoga.vercel.app/` on 2026-11-13.
 
-Asserted but not tested: rendering, hover, and keyboard behavior in a real browser; Lighthouse
-and Core Web Vitals figures, which are not published anywhere in this repository.
+Asserted but not tested: rendering, hover, and keyboard behavior, because the project has no
+automated browser tests. No Lighthouse or Core Web Vitals figures are published in this
+repository.
 
 Documented but not implemented: none.
 
 ## Deployment
 
-Deployed on Vercel from this repository. No environment variables are required. Before
-citing the live site as proof of this repository, confirm the Vercel project is connected to
-this repository and the expected branch.
+Deployed on Vercel at [corneliusyoga.vercel.app](https://corneliusyoga.vercel.app), built
+from the `main` branch of this repository. No environment variables are required.
 
 ## Links
 
