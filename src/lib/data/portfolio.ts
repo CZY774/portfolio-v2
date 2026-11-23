@@ -141,7 +141,7 @@ export const works: Works = {
 
 export const career = [
 	{
-		institution: 'Polytron Indonesia',
+		institution: 'PT Hartono Istana Teknologi (Polytron)',
 		date: 'Nov 2026 - Present',
 		role: 'Application Developer',
 		achievement:
