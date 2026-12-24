@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { WorkItem } from '$lib/data/portfolio';
 	import { workImage } from '$lib/utils/images';
+	import { reveal } from '$lib/actions';
 
 	let { work, index, openModal } = $props<{
 		work: WorkItem;
@@ -24,9 +25,7 @@
 	// so it is fitted inside the frame instead and the gradient plate shows at
 	// the sides. Sources are measured at build time by enhanced-img.
 	const isPortrait = $derived(picture ? picture.img.h > picture.img.w : false);
-	const mediaClass = $derived(
-		`media h-full w-full ${isPortrait ? 'object-contain' : 'object-cover'}`
-	);
+	const mediaClass = $derived(`h-full w-full ${isPortrait ? 'object-contain' : 'object-cover'}`);
 </script>
 
 <div
@@ -38,6 +37,7 @@
 		<div
 			class="media-frame relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-[#0736fe]/20 to-[#0736fe]/40"
 			class:has-image={picture}
+			use:reveal={0.4}
 		>
 			<div class="tint absolute inset-0 flex items-center justify-center">
 				<span class="numeral text-8xl font-light">
@@ -196,17 +196,17 @@
 	/* No artwork: the numbered plate is the whole visual, so it stays strong. */
 	.tint {
 		background-color: rgb(7 54 254 / 0.6);
-		transition: background-color 0.7s ease;
 	}
 
+	/* Positioned so it paints above the curtain below. */
 	.numeral {
+		position: relative;
 		color: rgb(255 255 255 / 0.4);
 		transition: color 0.7s ease;
 	}
 
-	/* With artwork, the default is the artwork showing. This used to be
-	   opacity-0 with a group-hover reveal and nothing else, which meant every
-	   project image was permanently invisible on touch devices. */
+	/* With artwork, the default is the artwork showing under a light tint. That
+	   is also what a visitor gets without JavaScript or with reduced motion. */
 	.has-image .tint {
 		background-color: rgb(7 54 254 / 0.2);
 	}
@@ -215,31 +215,27 @@
 		color: rgb(255 255 255 / 0.2);
 	}
 
-	/* Only where hover actually exists does the reveal make sense. */
-	@media (hover: hover) and (pointer: fine) {
-		.has-image .media {
-			opacity: 0;
-			transition: opacity 0.7s ease;
-		}
+	/* The curtain. It covers the artwork only while the `reveal` action marks the
+	   frame as waiting, then rolls up once. `data-reveal` never appears in the
+	   markup, so it needs :global or Svelte drops these rules as unused. */
+	.has-image .tint::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background-color: color-mix(in srgb, #0736fe 72%, var(--page-bg));
+		transform: scaleY(0);
+		transform-origin: top;
+	}
 
-		.has-image .tint {
-			background-color: rgb(7 54 254 / 0.6);
-		}
+	.has-image:global([data-reveal='waiting']) .tint::before {
+		transform: scaleY(1);
+	}
 
-		.has-image .numeral {
-			color: rgb(255 255 255 / 0.4);
-		}
+	.has-image:global([data-reveal='waiting']) .numeral {
+		color: rgb(255 255 255 / 0.4);
+	}
 
-		.has-image:hover .media {
-			opacity: 1;
-		}
-
-		.has-image:hover .tint {
-			background-color: rgb(7 54 254 / 0.2);
-		}
-
-		.has-image:hover .numeral {
-			color: rgb(255 255 255 / 0.2);
-		}
+	.has-image:global([data-reveal='done']) .tint::before {
+		transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
 	}
 </style>
