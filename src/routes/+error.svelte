@@ -107,7 +107,10 @@
 				<p class="mb-12 text-2xl font-light text-gray-600 dark:text-gray-400">
 					{$page.error?.message || 'an unexpected error occurred'}
 				</p>
-				<a href="/" class="text-lg font-light text-[#0736fe] transition-opacity hover:opacity-70">
+				<a
+					href="/"
+					class="text-lg font-light text-(--accent-text) transition-opacity hover:opacity-70"
+				>
 					← return home
 				</a>
 			</div>

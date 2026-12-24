@@ -6,6 +6,9 @@
 :root {
 	--page-bg: white;
 	--page-fg: black;
+	/* Accent for small text. The brand blue is 2.85:1 on the dark background, so
+	   dark mode uses the lighter blue the dark cursor already has. */
+	--accent-text: #0736fe;
 	background-color: var(--page-bg);
 	color-scheme: light;
 }
@@ -13,6 +16,7 @@
 :root.dark {
 	--page-bg: rgb(3 7 18);
 	--page-fg: white;
+	--accent-text: #6c8cff;
 	background-color: var(--page-bg);
 	color-scheme: dark;
 }
@@ -36,7 +40,7 @@ body {
 /* Component Classes - DRY */
 @layer components {
 	.link-hover {
-		@apply transition-colors hover:text-[#0736fe];
+		@apply transition-colors hover:text-(--accent-text);
 	}
 
 	.section-title {

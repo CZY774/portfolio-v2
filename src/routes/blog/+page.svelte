@@ -140,7 +140,7 @@
 		<!-- Back to Home -->
 		<a
 			href="/"
-			class="mb-12 inline-flex items-center gap-2 text-gray-600 transition-colors hover:text-[#0736fe] dark:text-gray-400"
+			class="mb-12 inline-flex items-center gap-2 text-gray-600 transition-colors hover:text-(--accent-text) dark:text-gray-400"
 		>
 			<svg
 				class="h-5 w-5"
@@ -173,7 +173,7 @@
 				<article class="blog-post group border-t border-gray-200 pt-12 dark:border-gray-800">
 					<a href="/blog/{post.slug}" class="block">
 						<h2
-							class="mb-4 text-4xl font-bold tracking-tight lowercase transition-colors group-hover:text-[#0736fe] md:text-5xl"
+							class="mb-4 text-4xl font-bold tracking-tight lowercase transition-colors group-hover:text-(--accent-text) md:text-5xl"
 						>
 							{post.title}
 						</h2>
@@ -186,7 +186,7 @@
 							{post.description}
 						</p>
 						<span
-							class="inline-flex items-center gap-2 text-[#0736fe] transition-transform group-hover:translate-x-2"
+							class="inline-flex items-center gap-2 text-(--accent-text) transition-transform group-hover:translate-x-2"
 						>
 							read more
 							<svg
@@ -213,7 +213,7 @@
 		<div class="mt-24 border-t border-gray-200 pt-12 dark:border-gray-800">
 			<a
 				href="/"
-				class="inline-flex items-center gap-2 text-gray-600 transition-colors hover:text-[#0736fe] dark:text-gray-400"
+				class="inline-flex items-center gap-2 text-gray-600 transition-colors hover:text-(--accent-text) dark:text-gray-400"
 			>
 				<svg
 					class="h-5 w-5"

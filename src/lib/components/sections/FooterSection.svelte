@@ -19,11 +19,11 @@
 					<p class="text-xl leading-relaxed font-light text-gray-400">
 						idk how many coffee<br />
 						i've been drinking,<br />
-						<span class="text-[#0736fe]">good design needs time</span>
+						<span class="text-[#6c8cff]">good design needs time</span>
 					</p>
 					<a
 						href="/blog"
-						class="group inline-flex items-center gap-2 text-lg text-gray-400 transition-colors hover:text-[#0736fe]"
+						class="group inline-flex items-center gap-2 text-lg text-gray-400 transition-colors hover:text-[#6c8cff]"
 					>
 						read my blog
 						<svg

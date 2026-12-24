@@ -32,8 +32,8 @@
 				<button
 					onclick={() => handleFilterChange(filter.key)}
 					class="px-6 py-2 transition-colors {currentFilter === filter.key
-						? 'text-[#0736fe]'
-						: 'hover:text-[#0736fe]'}"
+						? 'text-(--accent-text)'
+						: 'hover:text-(--accent-text)'}"
 					aria-pressed={currentFilter === filter.key}
 					aria-label="Filter by {filter.label}"
 				>

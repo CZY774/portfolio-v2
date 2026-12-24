@@ -59,7 +59,7 @@
 
 	<div class="w-full space-y-6 md:w-1/2 {index % 2 === 0 ? 'md:pl-8' : 'md:pr-8'}">
 		<div class="space-y-2">
-			<span class="text-sm font-medium tracking-wider text-[#0736fe]"
+			<span class="text-sm font-medium tracking-wider text-(--accent-text)"
 				>{work.type.replace('-', ' ')}</span
 			>
 			<!-- The heading stays a heading; the control lives inside it. The hover
@@ -72,7 +72,7 @@
 						target={isExternal ? '_blank' : undefined}
 						rel={isExternal ? 'noopener noreferrer' : undefined}
 						data-sveltekit-preload-data={isExternal ? undefined : 'hover'}
-						class="transition-colors duration-300 hover:text-[#0736fe]"
+						class="transition-colors duration-300 hover:text-(--accent-text)"
 					>
 						{work.title}
 					</a>
@@ -80,7 +80,7 @@
 					<button
 						type="button"
 						onclick={() => openModal(work, modalKind)}
-						class="text-left transition-colors duration-300 hover:text-[#0736fe]"
+						class="text-left transition-colors duration-300 hover:text-(--accent-text)"
 					>
 						{work.title}
 					</button>
@@ -98,7 +98,7 @@
 					href={work.link}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="group inline-flex items-center space-x-2 text-[#0736fe] hover:underline"
+					class="group inline-flex items-center space-x-2 text-(--accent-text) hover:underline"
 				>
 					<span class="text-lg">view project</span>
 					<svg
@@ -119,7 +119,7 @@
 				<a
 					href={work.link}
 					data-sveltekit-preload-data="hover"
-					class="group inline-flex items-center space-x-2 text-[#0736fe] hover:underline"
+					class="group inline-flex items-center space-x-2 text-(--accent-text) hover:underline"
 				>
 					<span class="text-lg">read case study</span>
 					<svg
@@ -139,7 +139,7 @@
 			{:else if work.type === 'photo'}
 				<button
 					onclick={() => openModal(work, 'image')}
-					class="group inline-flex items-center space-x-2 text-[#0736fe] hover:underline"
+					class="group inline-flex items-center space-x-2 text-(--accent-text) hover:underline"
 				>
 					<span class="text-lg">look closer</span>
 					<svg
@@ -159,7 +159,7 @@
 			{:else if work.type === 'video' && work.url}
 				<button
 					onclick={() => openModal(work, 'video')}
-					class="group inline-flex items-center space-x-2 text-[#0736fe] hover:underline"
+					class="group inline-flex items-center space-x-2 text-(--accent-text) hover:underline"
 				>
 					<span class="text-lg">play video</span>
 					<svg

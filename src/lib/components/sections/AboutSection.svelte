@@ -50,7 +50,7 @@
 							</h4>
 							<span class="text-gray-600 dark:text-gray-400">{item.date}</span>
 						</div>
-						<p class="mb-4 text-xl text-[#0736fe]">{item.role}</p>
+						<p class="mb-4 text-xl text-(--accent-text)">{item.role}</p>
 						<p class="text-lg text-gray-600 dark:text-gray-400">{item.achievement}</p>
 					</div>
 				{/each}

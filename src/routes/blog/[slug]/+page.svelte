@@ -222,7 +222,7 @@
 		<!-- Back to Blog (Top) -->
 		<a
 			href="/blog"
-			class="mb-12 inline-flex items-center gap-2 text-sm text-gray-500 transition-colors hover:text-[#0736fe] dark:text-gray-500"
+			class="mb-12 inline-flex items-center gap-2 text-sm text-gray-500 transition-colors hover:text-(--accent-text) dark:text-gray-500"
 		>
 			<svg
 				class="h-4 w-4"
@@ -1763,7 +1763,7 @@ WHERE so_id = %(so_id)s
 		<div class="mt-24 border-t border-gray-200 pt-12 dark:border-gray-800">
 			<a
 				href="/blog"
-				class="inline-flex items-center gap-2 text-lg text-gray-600 transition-colors hover:text-[#0736fe] dark:text-gray-400"
+				class="inline-flex items-center gap-2 text-lg text-gray-600 transition-colors hover:text-(--accent-text) dark:text-gray-400"
 			>
 				<svg
 					class="h-5 w-5"
