@@ -30,8 +30,8 @@ Live site: [corneliusyoga.vercel.app](https://corneliusyoga.vercel.app)
 
 - Frontend and build: SvelteKit 2 with Svelte 5 runes, TypeScript 5, Tailwind CSS 4, Vite 7,
   and `@sveltejs/enhanced-img` 0.10 for build-time image optimization.
-- Loaded from CDN at runtime, not bundled: GSAP 3.13 with ScrollTrigger, Three.js r128, and
-  the Devicon icon font.
+- Loaded from CDN at runtime, not bundled: GSAP 3.13, Three.js r128, and the Devicon
+  icon font.
 - Infrastructure: Vercel, via `@sveltejs/adapter-vercel` 6.
 
 ## Local Development
