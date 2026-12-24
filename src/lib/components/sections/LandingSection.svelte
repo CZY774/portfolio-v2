@@ -1,6 +1,9 @@
 <script lang="ts">
 	import { scrollToSection } from '$lib/utils/animations';
 	import { track } from '@vercel/analytics';
+
+	// True once the loader is gone. The intro starts then, not underneath it.
+	let { ready = true }: { ready?: boolean } = $props();
 </script>
 
 <section
@@ -13,16 +16,21 @@
 				<h1
 					class="hero-title mb-12 text-6xl leading-none font-light sm:text-7xl md:text-8xl lg:text-9xl"
 				>
-					<span class="word inline-block">cornelius</span>
-					<span class="word inline-block text-[#0736fe]">yoga</span>
+					<span class="word inline-block" class:rise-in={ready} style="--rise: 80px">cornelius</span
+					>
+					<span
+						class="word inline-block text-[#0736fe]"
+						class:rise-in={ready}
+						style="--rise: 80px; animation-delay: 0.08s">yoga</span
+					>
 				</h1>
-				<div class="hero-desc">
+				<div class="hero-desc" class:rise-in={ready} style="animation-delay: 0.16s">
 					<p class="mb-12 text-2xl leading-relaxed font-light text-gray-600 dark:text-gray-400">
 						application developer at polytron indonesia
 					</p>
 				</div>
 			</div>
-			<div class="hero-desc text-right">
+			<div class="hero-desc text-right" class:rise-in={ready} style="animation-delay: 0.16s">
 				<div class="mb-12">
 					<div class="mb-8 flex flex-wrap justify-end gap-x-6 gap-y-3">
 						<a

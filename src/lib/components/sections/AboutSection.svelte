@@ -1,12 +1,13 @@
 <script lang="ts">
 	import { techStack, career } from '$lib/data/portfolio';
+	import { reveal } from '$lib/actions';
 </script>
 
 <section id="about" class="section relative z-10 px-8 py-32">
 	<div class="container mx-auto max-w-7xl">
-		<h2 class="animate-in mb-24 text-6xl font-light md:text-8xl">about me</h2>
+		<h2 class="animate-in mb-24 text-6xl font-light md:text-8xl" use:reveal>about me</h2>
 
-		<div class="animate-in mb-32 grid grid-cols-1 items-center gap-16 lg:grid-cols-5">
+		<div class="animate-in mb-32 grid grid-cols-1 items-center gap-16 lg:grid-cols-5" use:reveal>
 			<div class="lg:col-span-3">
 				<p class="text-xl leading-relaxed font-light text-gray-600 dark:text-gray-400">
 					i am an application developer at polytron indonesia, a freelance fullstack developer with
@@ -34,7 +35,7 @@
 			</div>
 		</div>
 
-		<div class="animate-in">
+		<div class="animate-in" use:reveal>
 			<h3 class="mb-16 text-4xl font-light">career journey</h3>
 			<div class="space-y-12">
 				{#each career as item (item.institution + item.date)}

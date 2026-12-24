@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { throttle, RAFThrottle } from '$lib/utils/perf';
-	import { initGSAP, initSmoothScrolling } from '$lib/utils/animations';
+	import { initSmoothScrolling } from '$lib/utils/animations';
 	import { initThreeJS } from '$lib/utils/threejs';
 	import type { WorkItem } from '$lib/data/portfolio';
 	import { track } from '@vercel/analytics';
@@ -41,7 +41,6 @@
 			navigator.serviceWorker.register('/sw.js').catch(() => {});
 		}
 
-		initGSAP();
 		initSmoothScrolling();
 
 		const handleMouse = throttle((e: MouseEvent) => {
@@ -134,7 +133,7 @@
 
 <Navigation bind:mobileMenuOpen />
 
-<LandingSection />
+<LandingSection ready={!isLoading} />
 
 <AboutSection />
 

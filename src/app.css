@@ -346,6 +346,33 @@ body:hover {
 	}
 }
 
+/* Scroll reveal. `data-reveal` is set by the `reveal` action and by nothing
+   else, so with no JavaScript every element is simply visible. */
+.animate-in[data-reveal='waiting'] {
+	opacity: 0;
+	transform: translateY(80px);
+}
+
+.animate-in[data-reveal='done'] {
+	transition:
+		opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+		transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Page intro. CSS only: it used to wait on GSAP from a CDN, which usually
+   arrived after the page had mounted, so the intro was skipped. It moves
+   without fading on purpose. Starting this text at opacity 0 delays the Largest
+   Contentful Paint, because the text is the largest thing on the screen. */
+.rise-in {
+	animation: rise-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes rise-in {
+	from {
+		transform: translateY(var(--rise, 60px));
+	}
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
 	*,
@@ -374,6 +401,11 @@ body:hover {
 
 	.marquee-copy[aria-hidden='true'] {
 		display: none;
+	}
+
+	/* The duration override above leaves the delay, so switch it off outright. */
+	.rise-in {
+		animation: none;
 	}
 
 	canvas {
