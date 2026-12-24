@@ -1,80 +1,13 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import { getAllPosts } from '$lib/data/blog';
-	import { initThreeJS } from '$lib/utils/threejs';
-	import { RAFThrottle } from '$lib/utils/perf';
 	import { reveal } from '$lib/actions';
 	import SEO from '$lib/components/SEO.svelte';
-	import WebGLBackground from '$lib/components/WebGLBackground.svelte';
 
 	const posts = getAllPosts();
-	let canvas = $state<HTMLCanvasElement>();
-	// eslint-disable-next-line @typescript-eslint/no-explicit-any
-	let scene: any, camera: any, renderer: any, particles: any;
-	let mouse = $state({ x: 0, y: 0 });
 
 	function formatDate(dateString: string) {
 		const date = new Date(dateString);
 		return date.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
-	}
-
-	onMount(() => {
-		// Three.js initialization
-		let idleHandle: number | undefined;
-		let cleanupThree: (() => void) | null = null;
-		const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-		if (!prefersReducedMotion) {
-			idleHandle = requestIdleCallback(
-				() => {
-					// eslint-disable-next-line @typescript-eslint/no-explicit-any
-					const THREE = (window as any).THREE;
-					if (THREE && canvas) {
-						try {
-							const threeScene = initThreeJS(canvas, THREE);
-							if (threeScene) {
-								scene = threeScene.scene;
-								camera = threeScene.camera;
-								renderer = threeScene.renderer;
-								particles = threeScene.particles;
-								cleanupThree = threeScene.cleanup;
-								animate();
-							}
-						} catch {
-							console.warn('WebGL not supported');
-						}
-					}
-				},
-				{ timeout: 2000 }
-			);
-		}
-
-		return () => {
-			if (idleHandle !== undefined) {
-				cancelIdleCallback(idleHandle);
-			}
-			rafThrottle?.stop();
-			cleanupThree?.();
-		};
-	});
-
-	let rafThrottle: { run: (callback: (delta: number) => void) => void; stop: () => void } | null =
-		null;
-
-	function animate() {
-		if (!particles || !renderer || !scene || !camera) return;
-
-		if (!rafThrottle) {
-			rafThrottle = new RAFThrottle(60);
-			rafThrottle.run(() => {
-				if (!particles || !renderer || !scene || !camera) return;
-				particles.rotation.x += 0.0003 + mouse.y * 0.0001;
-				particles.rotation.y += 0.0005 + mouse.x * 0.0001;
-				const scale = 1 + (mouse.x * 0.02 + mouse.y * 0.02) * 0.1;
-				particles.scale.set(scale, scale, scale);
-				renderer.render(scene, camera);
-			});
-		}
 	}
 </script>
 
@@ -83,8 +16,6 @@
 	description="Writing by Cornelius Ardhani Yoga Pratama on warehouse system case studies from Alfamart, SvelteKit, offline-first apps, and on-device machine learning."
 	path="/blog"
 />
-
-<WebGLBackground bind:canvas />
 
 <div class="min-h-screen bg-white dark:bg-gray-950">
 	<div class="mx-auto max-w-5xl px-6 py-32 md:px-12">

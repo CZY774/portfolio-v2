@@ -11,8 +11,6 @@ declare global {
 
 	interface Window {
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
-		THREE: any;
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		gsap: any;
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		ScrollTrigger: any;

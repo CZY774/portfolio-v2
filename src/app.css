@@ -290,17 +290,6 @@ a:focus-visible {
 /* The loader animations that used to live here were a duplicate of the scoped
    copies inside Loader.svelte, which is the only component that used them. */
 
-/* Enhanced background particles - more subtle */
-canvas {
-	pointer-events: none;
-	transition: opacity 0.5s ease;
-	opacity: 0.9;
-}
-
-.dark canvas {
-	opacity: 0.9;
-}
-
 /* Enhanced interactive background - more dramatic effect */
 body {
 	transition: background 0.1s ease;
@@ -411,10 +400,6 @@ body:hover {
 	.rise-in {
 		animation: none;
 	}
-
-	canvas {
-		display: none !important;
-	}
 }
 
 /* Print styles */
@@ -426,7 +411,6 @@ body:hover {
 		filter: none !important;
 	}
 
-	canvas,
 	.mobile-menu {
 		display: none !important;
 	}

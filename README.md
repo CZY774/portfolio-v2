@@ -18,8 +18,6 @@ Live site: [corneliusyoga.vercel.app](https://corneliusyoga.vercel.app)
   screenshots.
 - Intro and scroll-reveal animations in CSS, triggered by a small IntersectionObserver action
   and skipped when the visitor prefers reduced motion.
-- Three.js particle background, loaded asynchronously and skipped when unavailable or when the
-  visitor prefers reduced motion.
 - Theme follows the operating system, applied before first paint.
 - Every page is prerendered to static HTML at build time.
 - Per-route SEO metadata: each page sets its own title, description, canonical URL, and Open
@@ -30,8 +28,7 @@ Live site: [corneliusyoga.vercel.app](https://corneliusyoga.vercel.app)
 
 - Frontend and build: SvelteKit 2 with Svelte 5 runes, TypeScript 5, Tailwind CSS 4, Vite 7,
   and `@sveltejs/enhanced-img` 0.10 for build-time image optimization.
-- Loaded from CDN at runtime, not bundled: GSAP 3.13, Three.js r128, and the Devicon
-  icon font.
+- Loaded from CDN at runtime, not bundled: GSAP 3.13 and the Devicon icon font.
 - Infrastructure: Vercel, via `@sveltejs/adapter-vercel` 6.
 
 ## Local Development
@@ -71,7 +68,7 @@ src/
   lib/assets/work/     Work images, optimized at build time
   lib/components/      UI components, sections, the two modals, SEO
   lib/data/            Work items, career entries, blog metadata
-  lib/utils/           Image resolution, animation, Three.js, security helpers
+  lib/utils/           Image resolution, animation, security helpers
   routes/              Homepage, blog listing and articles, sitemap endpoint
 static/
   diagrams/            SVG diagrams, served as-is
@@ -93,9 +90,8 @@ the slug route, and the two must be kept in step; nothing checks that they are.
   security headers are duplicated in `vercel.json` and the two must be kept in step. Its
   rate limiter keeps state in memory, so on Vercel each instance counts separately and the
   limit is neither global nor durable.
-- GSAP and Three.js come from a CDN with no integrity hash. If the CDN is unreachable, the
-  particle background is absent, and so is the page transition in browsers without the View
-  Transitions API. Everything else still works.
+- GSAP comes from a CDN with no integrity hash. If the CDN is unreachable, browsers without the
+  View Transitions API lose the page transition. Everything else still works.
 - Several values are unchecked strings that fail silently: a work item's `image`, and the
   `path` every route must pass to `<SEO />`. A wrong `image` renders an item with no artwork;
   a missing `path` canonicalizes the page to the site root and removes it from search

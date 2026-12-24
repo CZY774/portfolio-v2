@@ -66,7 +66,6 @@
 		href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
 	/>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" async></script>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" async></script>
 </svelte:head>
 
 <div class="min-h-screen text-black dark:text-white" style="background-color: var(--page-bg);">
