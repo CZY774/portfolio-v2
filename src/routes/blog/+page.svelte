@@ -3,12 +3,12 @@
 	import { getAllPosts } from '$lib/data/blog';
 	import { initThreeJS } from '$lib/utils/threejs';
 	import { RAFThrottle } from '$lib/utils/perf';
+	import { reveal } from '$lib/actions';
 	import SEO from '$lib/components/SEO.svelte';
 	import WebGLBackground from '$lib/components/WebGLBackground.svelte';
 
 	const posts = getAllPosts();
 	let canvas = $state<HTMLCanvasElement>();
-	let listing = $state<HTMLElement>();
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	let scene: any, camera: any, renderer: any, particles: any;
 	let mouse = $state({ x: 0, y: 0 });
@@ -19,54 +19,6 @@
 	}
 
 	onMount(() => {
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
-		const gsap = (window as any).gsap;
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
-		const ScrollTrigger = (window as any).ScrollTrigger;
-
-		// Everything GSAP creates is scoped to this page, so one revert() on
-		// unmount takes the tweens and their ScrollTriggers with it.
-		let ctx: { revert: () => void } | null = null;
-
-		// GSAP comes from a CDN <script async> and may not have arrived yet. This
-		// used to be an early return, which also skipped the Three.js setup below
-		// and silently dropped the particle background whenever the CDN was slow.
-		if (gsap && ScrollTrigger && listing) {
-			gsap.registerPlugin(ScrollTrigger);
-
-			ctx = gsap.context(() => {
-				// Hero title animation
-				gsap.from('.blog-title', {
-					duration: 1.2,
-					y: 120,
-					opacity: 0,
-					ease: 'power3.out',
-					delay: 0.2
-				});
-
-				gsap.from('.blog-subtitle', {
-					duration: 1,
-					y: 40,
-					opacity: 0,
-					ease: 'power3.out',
-					delay: 0.5
-				});
-
-				// Post items animation
-				gsap.from('.blog-post', {
-					scrollTrigger: {
-						trigger: '.blog-posts',
-						start: 'top 80%'
-					},
-					duration: 0.8,
-					y: 60,
-					opacity: 0,
-					stagger: 0.2,
-					ease: 'power3.out'
-				});
-			}, listing);
-		}
-
 		// Three.js initialization
 		let idleHandle: number | undefined;
 		let cleanupThree: (() => void) | null = null;
@@ -98,7 +50,6 @@
 		}
 
 		return () => {
-			ctx?.revert();
 			if (idleHandle !== undefined) {
 				cancelIdleCallback(idleHandle);
 			}
@@ -135,7 +86,7 @@
 
 <WebGLBackground bind:canvas />
 
-<div bind:this={listing} class="min-h-screen bg-white dark:bg-gray-950">
+<div class="min-h-screen bg-white dark:bg-gray-950">
 	<div class="mx-auto max-w-5xl px-6 py-32 md:px-12">
 		<!-- Back to Home -->
 		<a
@@ -161,8 +112,16 @@
 
 		<!-- Header -->
 		<div class="mb-24">
-			<h1 class="blog-title mb-6 text-7xl font-bold tracking-tight lowercase md:text-9xl">blog</h1>
-			<p class="blog-subtitle text-2xl font-light text-gray-600 lowercase dark:text-gray-400">
+			<h1
+				class="blog-title rise-in mb-6 text-7xl font-bold tracking-tight lowercase md:text-9xl"
+				style="--rise: 80px"
+			>
+				blog
+			</h1>
+			<p
+				class="blog-subtitle rise-in text-2xl font-light text-gray-600 lowercase dark:text-gray-400"
+				style="animation-delay: 0.08s"
+			>
 				thoughts on code, design, and building things that matter.
 			</p>
 		</div>
@@ -170,7 +129,10 @@
 		<!-- Posts List -->
 		<div class="blog-posts space-y-16">
 			{#each posts as post (post.slug)}
-				<article class="blog-post group border-t border-gray-200 pt-12 dark:border-gray-800">
+				<article
+					class="blog-post animate-in group border-t border-gray-200 pt-12 dark:border-gray-800"
+					use:reveal
+				>
 					<a href="/blog/{post.slug}" class="block">
 						<h2
 							class="mb-4 text-4xl font-bold tracking-tight lowercase transition-colors group-hover:text-(--accent-text) md:text-5xl"

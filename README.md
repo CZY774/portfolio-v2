@@ -16,8 +16,10 @@ Live site: [corneliusyoga.vercel.app](https://corneliusyoga.vercel.app)
   the build, and served through `<picture>` with `srcset`.
 - Blog listing and article pages, with a reading progress bar and click-to-zoom diagrams and
   screenshots.
-- Three.js particle background and GSAP scroll animations, both loaded asynchronously and
-  both skipped when unavailable or when the visitor prefers reduced motion.
+- Intro and scroll-reveal animations in CSS, triggered by a small IntersectionObserver action
+  and skipped when the visitor prefers reduced motion.
+- Three.js particle background, loaded asynchronously and skipped when unavailable or when the
+  visitor prefers reduced motion.
 - Theme follows the operating system, applied before first paint.
 - Every page is prerendered to static HTML at build time.
 - Per-route SEO metadata: each page sets its own title, description, canonical URL, and Open
@@ -91,8 +93,9 @@ the slug route, and the two must be kept in step; nothing checks that they are.
   security headers are duplicated in `vercel.json` and the two must be kept in step. Its
   rate limiter keeps state in memory, so on Vercel each instance counts separately and the
   limit is neither global nor durable.
-- GSAP and Three.js come from a CDN with no integrity hash. If the CDN is unreachable, all
-  animation is absent. Page content stays readable.
+- GSAP and Three.js come from a CDN with no integrity hash. If the CDN is unreachable, the
+  particle background is absent, and so is the page transition in browsers without the View
+  Transitions API. Everything else still works.
 - Several values are unchecked strings that fail silently: a work item's `image`, and the
   `path` every route must pass to `<SEO />`. A wrong `image` renders an item with no artwork;
   a missing `path` canonicalizes the page to the site root and removes it from search

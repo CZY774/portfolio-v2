@@ -18,7 +18,6 @@
 	// between two posts, so a plain `const` would keep showing the first article.
 	const post = $derived(data.post);
 	let canvas = $state<HTMLCanvasElement>();
-	let article = $state<HTMLElement>();
 	let readingProgress = $state(0);
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	let scene: any, camera: any, renderer: any, particles: any;
@@ -57,63 +56,6 @@
 	);
 
 	onMount(() => {
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
-		const gsap = (window as any).gsap;
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
-		const ScrollTrigger = (window as any).ScrollTrigger;
-
-		// Everything GSAP creates goes into a context scoped to this article, so a
-		// single ctx.revert() below kills the tweens and their ScrollTriggers.
-		// Without it, navigating between posts left triggers attached to detached
-		// nodes, and they accumulated for the lifetime of the tab.
-		let ctx: { revert: () => void } | null = null;
-
-		// GSAP arrives from a CDN <script async>, so it may not be ready yet.
-		// Skip the animations in that case, but still set up the background below.
-		if (gsap && ScrollTrigger && article) {
-			gsap.registerPlugin(ScrollTrigger);
-
-			ctx = gsap.context(() => {
-				// Hero title animation
-				gsap.from('.post-title', {
-					duration: 1.2,
-					y: 120,
-					opacity: 0,
-					ease: 'power3.out',
-					delay: 0.2
-				});
-
-				gsap.from('.post-meta', {
-					duration: 1,
-					y: 40,
-					opacity: 0,
-					ease: 'power3.out',
-					delay: 0.5
-				});
-
-				gsap.from('.post-hero-image', {
-					duration: 1,
-					y: 60,
-					opacity: 0,
-					ease: 'power3.out',
-					delay: 0.7
-				});
-
-				// Content sections animation
-				gsap.from('.prose > *', {
-					scrollTrigger: {
-						trigger: '.prose',
-						start: 'top 80%'
-					},
-					duration: 0.8,
-					y: 40,
-					opacity: 0,
-					stagger: 0.1,
-					ease: 'power3.out'
-				});
-			}, article);
-		}
-
 		// Reading progress. Long-form posts lost their only sense of position when
 		// the scrollbar was hidden; this survives even where the bar is subtle.
 		let progressFrame: number | null = null;
@@ -163,7 +105,6 @@
 		}
 
 		return () => {
-			ctx?.revert();
 			window.removeEventListener('scroll', onScroll);
 			window.removeEventListener('resize', onScroll);
 			if (progressFrame !== null) {
@@ -217,7 +158,7 @@
 	aria-valuenow={Math.round(readingProgress * 100)}
 ></div>
 
-<article bind:this={article} class="min-h-screen bg-white dark:bg-gray-950">
+<article class="min-h-screen bg-white dark:bg-gray-950">
 	<div class="mx-auto max-w-4xl px-6 py-32 md:px-12">
 		<!-- Back to Blog (Top) -->
 		<a
@@ -243,10 +184,16 @@
 
 		<!-- Header -->
 		<header class="mb-16">
-			<h1 class="post-title mb-6 text-6xl font-bold tracking-tight lowercase md:text-8xl">
+			<h1
+				class="post-title rise-in mb-6 text-6xl font-bold tracking-tight lowercase md:text-8xl"
+				style="--rise: 80px"
+			>
 				{post.title}
 			</h1>
-			<div class="post-meta flex items-center gap-3 text-sm text-gray-500 dark:text-gray-500">
+			<div
+				class="post-meta rise-in flex items-center gap-3 text-sm text-gray-500 dark:text-gray-500"
+				style="animation-delay: 0.08s"
+			>
 				<time datetime={post.date}>{formatDate(post.date)}</time>
 				<span>·</span>
 				<span>cornelius yoga</span>
@@ -256,7 +203,7 @@
 		</header>
 
 		<!-- Hero Image -->
-		<div class="post-hero-image mb-16">
+		<div class="post-hero-image rise-in mb-16" style="animation-delay: 0.16s">
 			<img
 				src={heroImage}
 				alt={post.title}
