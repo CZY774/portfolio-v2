@@ -25,9 +25,7 @@
 				>
 					<span class="inline-block text-[#0736fe]">{$page.status}</span>
 				</h1>
-				<p
-					class="error-copy mb-12 text-2xl leading-relaxed font-light text-gray-600 dark:text-gray-400"
-				>
+				<p class="error-copy mb-12 text-2xl leading-relaxed font-light text-gray-400">
 					{#if $page.status === 404}
 						page not found
 					{:else if $page.status >= 500}
@@ -38,7 +36,7 @@
 				</p>
 			</div>
 			<div class="error-action text-left lg:text-right">
-				<p class="mb-12 text-2xl font-light text-gray-600 dark:text-gray-400">
+				<p class="mb-12 text-2xl font-light text-gray-400">
 					{$page.error?.message || 'an unexpected error occurred'}
 				</p>
 				<a

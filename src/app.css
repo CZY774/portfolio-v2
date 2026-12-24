@@ -4,18 +4,10 @@
 @import './lib/styles/transitions.css';
 
 :root {
-	--page-bg: white;
-	--page-fg: black;
-	/* Accent for small text. The brand blue is 2.85:1 on the dark background, so
-	   dark mode uses the lighter blue the dark cursor already has. */
-	--accent-text: #0736fe;
-	background-color: var(--page-bg);
-	color-scheme: light;
-}
-
-:root.dark {
 	--page-bg: rgb(3 7 18);
 	--page-fg: white;
+	/* Accent for small text. The brand blue is 2.85:1 on this background, so small
+	   text uses the lighter blue the cursor already has. */
 	--accent-text: #6c8cff;
 	background-color: var(--page-bg);
 	color-scheme: dark;
@@ -61,28 +53,15 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-	background: rgb(0 0 0 / 0.2);
-	border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-	background: rgb(0 0 0 / 0.35);
-}
-
-:root.dark ::-webkit-scrollbar-thumb {
 	background: rgb(255 255 255 / 0.2);
 }
 
-:root.dark ::-webkit-scrollbar-thumb:hover {
+::-webkit-scrollbar-thumb:hover {
 	background: rgb(255 255 255 / 0.35);
 }
 
 html {
 	scrollbar-width: thin;
-	scrollbar-color: rgb(0 0 0 / 0.2) transparent;
-}
-
-html.dark {
 	scrollbar-color: rgb(255 255 255 / 0.2) transparent;
 }
 
@@ -99,15 +78,6 @@ html.dark {
 	@media (hover: hover) and (pointer: fine) {
 		html {
 			cursor:
-				url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9IjAuMzUiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSI0IiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS41Ii8+PC9zdmc+')
-					16 16,
-				auto;
-		}
-
-		/* The old dark variant filled the dot with #000000 on an rgb(3 7 18)
-		   background, so it was effectively invisible. */
-		html.dark {
-			cursor:
 				url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9IjAuMzUiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSI0IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMS41Ii8+PC9zdmc+')
 					16 16,
 				auto;
@@ -117,16 +87,6 @@ html.dark {
 		a,
 		summary,
 		[role='button'] {
-			cursor:
-				url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDczNmZlIiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSI1IiBmaWxsPSIjMDczNmZlIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS41Ii8+PC9zdmc+')
-					16 16,
-				pointer;
-		}
-
-		html.dark button,
-		html.dark a,
-		html.dark summary,
-		html.dark [role='button'] {
 			cursor:
 				url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmM4Y2ZmIiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSI1IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMwNzM2ZmUiIHN0cm9rZS13aWR0aD0iMS41Ii8+PC9zdmc+')
 					16 16,
@@ -303,14 +263,6 @@ body {
 body:hover {
 	background: radial-gradient(
 		circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-		rgb(7 54 254 / 0.02) 0%,
-		transparent 40%
-	);
-}
-
-.dark body:hover {
-	background: radial-gradient(
-		circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
 		rgb(7 54 254 / 0.06) 0%,
 		transparent 40%
 	);
@@ -324,17 +276,12 @@ body:hover {
 }
 
 /* High contrast mode support */
-@media (prefers-contrast: high) {
-	.bg-white {
-		background: white !important;
-	}
+@media (prefers-contrast: more) {
 	.bg-gray-950 {
 		background: black !important;
 	}
-	.text-gray-600 {
-		color: #333 !important;
-	}
-	.dark .text-gray-400 {
+	.text-gray-400,
+	.text-gray-500 {
 		color: #ccc !important;
 	}
 }

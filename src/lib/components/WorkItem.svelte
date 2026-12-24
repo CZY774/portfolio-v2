@@ -90,7 +90,7 @@
 			</h3>
 		</div>
 
-		<p class="text-xl leading-relaxed text-gray-600 dark:text-gray-400">{work.desc}</p>
+		<p class="text-xl leading-relaxed text-gray-400">{work.desc}</p>
 
 		<div class="pt-4">
 			{#if work.type === 'app' && work.link}

@@ -7,13 +7,6 @@ export function setupPageTransitions() {
 	onNavigate((navigation) => {
 		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-		// Check if dark mode
-		const isDark = document.documentElement.classList.contains('dark');
-		const bgColor = isDark ? 'rgb(3, 7, 18)' : 'white';
-
-		document.documentElement.style.backgroundColor = bgColor;
-		document.body.style.backgroundColor = bgColor;
-
 		// Prefer the native View Transitions API when available.
 		if (document.startViewTransition) {
 			return new Promise((resolve) => {
@@ -24,7 +17,7 @@ export function setupPageTransitions() {
 			});
 		}
 
-		// Fallback to GSAP (always in dark mode)
+		// Fallback to GSAP
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		const gsap = (window as any).gsap;
 		if (!gsap) return;
@@ -42,10 +35,6 @@ export function setupPageTransitions() {
 
 					// Wait longer for home page assets
 					await new Promise((r) => setTimeout(r, 100));
-
-					// Ensure background persists
-					document.body.style.backgroundColor = bgColor;
-					document.documentElement.style.backgroundColor = bgColor;
 
 					// Animate in
 					gsap.fromTo(

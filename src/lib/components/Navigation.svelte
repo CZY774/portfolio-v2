@@ -40,7 +40,7 @@
 	});
 </script>
 
-<nav class="fixed top-0 right-0 left-0 z-40 bg-white/90 backdrop-blur-sm dark:bg-gray-950/90">
+<nav class="fixed top-0 right-0 left-0 z-40 bg-gray-950/90 backdrop-blur-sm">
 	<div class="container mx-auto px-8 py-6">
 		<div class="flex items-center justify-between">
 			<button onclick={() => navigate('landing')} class="link-hover text-lg font-medium">
@@ -72,7 +72,7 @@
 		<!-- svelte-ignore a11y_no_static_element_interactions -->
 		<!-- svelte-ignore a11y_click_events_have_key_events -->
 		<div
-			class="mobile-menu fixed top-0 left-0 z-40 flex h-screen w-full items-center justify-center bg-white/95 backdrop-blur-md dark:bg-gray-950/95"
+			class="mobile-menu fixed top-0 left-0 z-40 flex h-screen w-full items-center justify-center bg-gray-950/95 backdrop-blur-md"
 			onclick={(e) => {
 				if (e.target === e.currentTarget) {
 					closeMobileMenu();

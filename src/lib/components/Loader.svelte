@@ -3,7 +3,7 @@
 </script>
 
 {#if isLoading}
-	<div class="fixed inset-0 z-50 flex items-center justify-center bg-white dark:bg-gray-950">
+	<div class="fixed inset-0 z-50 flex items-center justify-center bg-gray-950">
 		<div class="text-center">
 			<div class="mb-12">
 				<div class="mb-4 text-6xl font-light">
@@ -11,7 +11,7 @@
 					<span class="animate-fade-in-up inline-block" style="animation-delay: 0.4s;">z</span>
 					<span class="animate-fade-in-up inline-block" style="animation-delay: 0.6s;">y</span>
 				</div>
-				<div class="mx-auto h-0.5 w-32 overflow-hidden bg-gray-200 dark:bg-gray-800">
+				<div class="mx-auto h-0.5 w-32 overflow-hidden bg-gray-800">
 					<div class="animate-loading-bar h-full bg-[#0736fe]"></div>
 				</div>
 			</div>

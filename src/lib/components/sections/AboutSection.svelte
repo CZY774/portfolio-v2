@@ -9,7 +9,7 @@
 
 		<div class="animate-in mb-32 grid grid-cols-1 items-center gap-16 lg:grid-cols-5" use:reveal>
 			<div class="lg:col-span-3">
-				<p class="text-xl leading-relaxed font-light text-gray-600 dark:text-gray-400">
+				<p class="text-xl leading-relaxed font-light text-gray-400">
 					i am an application developer at polytron indonesia, a freelance fullstack developer with
 					codingo singapore, and an informatics engineering graduate with a 3.93 gpa. before that i
 					built internal warehouse systems during an internship at alfamart supply & distribution.
@@ -40,7 +40,7 @@
 			<div class="space-y-12">
 				{#each career as item (item.institution + item.date)}
 					<div
-						class="border-b border-gray-200 pb-12 transition-colors duration-300 hover:border-[#0736fe] dark:border-gray-800"
+						class="border-b border-gray-800 pb-12 transition-colors duration-300 hover:border-[#0736fe]"
 					>
 						<div class="mb-4 flex flex-col justify-between md:flex-row md:items-center">
 							<!-- No hover colour here: career entries have no destination, and a
@@ -48,10 +48,10 @@
 							<h4 class="text-2xl font-medium">
 								{item.institution}
 							</h4>
-							<span class="text-gray-600 dark:text-gray-400">{item.date}</span>
+							<span class="text-gray-400">{item.date}</span>
 						</div>
 						<p class="mb-4 text-xl text-(--accent-text)">{item.role}</p>
-						<p class="text-lg text-gray-600 dark:text-gray-400">{item.achievement}</p>
+						<p class="text-lg text-gray-400">{item.achievement}</p>
 					</div>
 				{/each}
 			</div>

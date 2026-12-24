@@ -1,7 +1,7 @@
 <script lang="ts">
 	import '../app.css';
 	import { onMount } from 'svelte';
-	import { browser, dev } from '$app/environment';
+	import { dev } from '$app/environment';
 	import { injectAnalytics } from '@vercel/analytics/sveltekit';
 	import { injectSpeedInsights } from '@vercel/speed-insights/sveltekit';
 	import { preloadData } from '$app/navigation';
@@ -11,37 +11,14 @@
 	injectSpeedInsights();
 
 	let { children } = $props();
-	let darkMode = $state(
-		browser ? window.matchMedia('(prefers-color-scheme: dark)').matches : false
-	);
 
 	setupPageTransitions();
 
 	onMount(() => {
-		const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-		darkMode = mediaQuery.matches;
-
-		const handleColorSchemeChange = (e: MediaQueryListEvent) => {
-			darkMode = e.matches;
-		};
-
-		mediaQuery.addEventListener('change', handleColorSchemeChange);
 		void preloadData('/');
 		void preloadData('/blog');
 		import('$lib/utils/perf').then(({ measureTTI }) => measureTTI());
 		performance.mark('interactive');
-
-		return () => {
-			mediaQuery.removeEventListener('change', handleColorSchemeChange);
-		};
-	});
-
-	$effect(() => {
-		document.documentElement.classList.toggle('dark', darkMode);
-		const bgColor = darkMode ? 'rgb(3, 7, 18)' : 'white';
-		document.documentElement.style.backgroundColor = bgColor;
-		document.documentElement.style.colorScheme = darkMode ? 'dark' : 'light';
-		document.body.style.backgroundColor = bgColor;
 	});
 </script>
 
@@ -68,7 +45,7 @@
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" async></script>
 </svelte:head>
 
-<div class="min-h-screen text-black dark:text-white" style="background-color: var(--page-bg);">
+<div class="min-h-screen text-white" style="background-color: var(--page-bg);">
 	<!-- Targets #main-content, not #landing. The landing id exists only on the
 	     homepage, so on the blog listing and every article this link used to point
 	     at nothing. The prerenderer is what surfaced it. -->

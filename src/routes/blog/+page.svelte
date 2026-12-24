@@ -17,12 +17,12 @@
 	path="/blog"
 />
 
-<div class="min-h-screen bg-white dark:bg-gray-950">
+<div class="min-h-screen bg-gray-950">
 	<div class="mx-auto max-w-5xl px-6 py-32 md:px-12">
 		<!-- Back to Home -->
 		<a
 			href="/"
-			class="mb-12 inline-flex items-center gap-2 text-gray-600 transition-colors hover:text-(--accent-text) dark:text-gray-400"
+			class="mb-12 inline-flex items-center gap-2 text-gray-400 transition-colors hover:text-(--accent-text)"
 		>
 			<svg
 				class="h-5 w-5"
@@ -50,7 +50,7 @@
 				blog
 			</h1>
 			<p
-				class="blog-subtitle rise-in text-2xl font-light text-gray-600 lowercase dark:text-gray-400"
+				class="blog-subtitle rise-in text-2xl font-light text-gray-400 lowercase"
 				style="animation-delay: 0.08s"
 			>
 				thoughts on code, design, and building things that matter.
@@ -60,22 +60,19 @@
 		<!-- Posts List -->
 		<div class="blog-posts space-y-16">
 			{#each posts as post (post.slug)}
-				<article
-					class="blog-post animate-in group border-t border-gray-200 pt-12 dark:border-gray-800"
-					use:reveal
-				>
+				<article class="blog-post animate-in group border-t border-gray-800 pt-12" use:reveal>
 					<a href="/blog/{post.slug}" class="block">
 						<h2
 							class="mb-4 text-4xl font-bold tracking-tight lowercase transition-colors group-hover:text-(--accent-text) md:text-5xl"
 						>
 							{post.title}
 						</h2>
-						<div class="mb-6 flex items-center gap-3 text-sm text-gray-500 dark:text-gray-500">
+						<div class="mb-6 flex items-center gap-3 text-sm text-gray-500">
 							<time datetime={post.date}>{formatDate(post.date)}</time>
 							<span>·</span>
 							<span>{post.readTime} read</span>
 						</div>
-						<p class="mb-6 text-lg leading-relaxed text-gray-600 dark:text-gray-400">
+						<p class="mb-6 text-lg leading-relaxed text-gray-400">
 							{post.description}
 						</p>
 						<span
@@ -103,10 +100,10 @@
 		</div>
 
 		<!-- Back to Home -->
-		<div class="mt-24 border-t border-gray-200 pt-12 dark:border-gray-800">
+		<div class="mt-24 border-t border-gray-800 pt-12">
 			<a
 				href="/"
-				class="inline-flex items-center gap-2 text-gray-600 transition-colors hover:text-(--accent-text) dark:text-gray-400"
+				class="inline-flex items-center gap-2 text-gray-400 transition-colors hover:text-(--accent-text)"
 			>
 				<svg
 					class="h-5 w-5"

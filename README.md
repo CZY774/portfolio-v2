@@ -18,7 +18,7 @@ Live site: [corneliusyoga.vercel.app](https://corneliusyoga.vercel.app)
   screenshots.
 - Intro and scroll-reveal animations in CSS, triggered by a small IntersectionObserver action
   and skipped when the visitor prefers reduced motion.
-- Theme follows the operating system, applied before first paint.
+- One dark theme, set in the document itself, so there is no light flash and no theme script.
 - Every page is prerendered to static HTML at build time.
 - Per-route SEO metadata: each page sets its own title, description, canonical URL, and Open
   Graph tags, with Person, WebSite, and per-article BlogPosting structured data.
@@ -63,7 +63,7 @@ a Linux Node, or from any Linux or macOS shell. Vercel builds on Linux and is un
 ```text
 src/
   app.css              Global styling: cursor, scrollbar, typography, marquee
-  app.html             Document shell and the pre-paint theme script
+  app.html             Document shell
   hooks.server.ts      Headers and rate limiting for dynamic routes
   lib/assets/work/     Work images, optimized at build time
   lib/components/      UI components, sections, the two modals, SEO
@@ -101,7 +101,7 @@ the slug route, and the two must be kept in step; nothing checks that they are.
 ## Non-Scope
 
 - No CMS or markdown pipeline. Seven posts and one author do not justify one.
-- No dark mode toggle. The theme follows `prefers-color-scheme`.
+- No light mode. The site is dark whatever the operating system is set to.
 - No clickable project images. The title and the call to action are the controls.
 
 ## Claim Discipline

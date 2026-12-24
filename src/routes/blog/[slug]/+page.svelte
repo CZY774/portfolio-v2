@@ -95,12 +95,12 @@
 	aria-valuenow={Math.round(readingProgress * 100)}
 ></div>
 
-<article class="min-h-screen bg-white dark:bg-gray-950">
+<article class="min-h-screen bg-gray-950">
 	<div class="mx-auto max-w-4xl px-6 py-32 md:px-12">
 		<!-- Back to Blog (Top) -->
 		<a
 			href="/blog"
-			class="mb-12 inline-flex items-center gap-2 text-sm text-gray-500 transition-colors hover:text-(--accent-text) dark:text-gray-500"
+			class="mb-12 inline-flex items-center gap-2 text-sm text-gray-500 transition-colors hover:text-(--accent-text)"
 		>
 			<svg
 				class="h-4 w-4"
@@ -128,7 +128,7 @@
 				{post.title}
 			</h1>
 			<div
-				class="post-meta rise-in flex items-center gap-3 text-sm text-gray-500 dark:text-gray-500"
+				class="post-meta rise-in flex items-center gap-3 text-sm text-gray-500"
 				style="animation-delay: 0.08s"
 			>
 				<time datetime={post.date}>{formatDate(post.date)}</time>
@@ -331,7 +331,7 @@
 						<img
 							src="/diagrams/czmoney-architecture.svg"
 							alt="CZMoney System Architecture"
-							class="mx-auto h-auto w-full rounded-lg bg-white p-8 shadow-lg transition-shadow group-hover:shadow-xl dark:border dark:border-gray-800"
+							class="mx-auto h-auto w-full rounded-lg border border-gray-800 bg-white p-8 shadow-lg transition-shadow group-hover:shadow-xl"
 						/>
 					</button>
 				</div>
@@ -353,7 +353,7 @@
 						<img
 							src="/diagrams/czmoney-dataflow.svg"
 							alt="CZMoney Offline-First Data Flow"
-							class="mx-auto h-auto w-full rounded-lg bg-white p-8 shadow-lg transition-shadow group-hover:shadow-xl dark:border dark:border-gray-800"
+							class="mx-auto h-auto w-full rounded-lg border border-gray-800 bg-white p-8 shadow-lg transition-shadow group-hover:shadow-xl"
 						/>
 					</button>
 				</div>
@@ -753,7 +753,7 @@ function increment() &#123;
 						<img
 							src="/diagrams/tanyabuah-pipeline.svg"
 							alt="TanyaBuah ML Pipeline Architecture"
-							class="mx-auto h-auto w-full rounded-lg bg-white p-8 shadow-lg transition-shadow group-hover:shadow-xl dark:border dark:border-gray-800"
+							class="mx-auto h-auto w-full rounded-lg border border-gray-800 bg-white p-8 shadow-lg transition-shadow group-hover:shadow-xl"
 						/>
 					</button>
 				</div>
@@ -1063,7 +1063,7 @@ function increment() &#123;
 						<enhanced:img
 							src={returSepihak}
 							alt="Unilateral return pickup screen on the PDT"
-							class="mx-auto h-auto w-full rounded-lg shadow-lg transition-shadow group-hover:shadow-xl dark:border dark:border-gray-800"
+							class="mx-auto h-auto w-full rounded-lg border border-gray-800 shadow-lg transition-shadow group-hover:shadow-xl"
 							sizes="(min-width: 1024px) 896px, 100vw"
 						/>
 					</button>
@@ -1091,7 +1091,7 @@ function increment() &#123;
 						<img
 							src="/diagrams/retur-supp-architecture.svg"
 							alt="Warehouse Return System Architecture"
-							class="mx-auto h-auto w-full rounded-lg bg-white p-8 shadow-lg transition-shadow group-hover:shadow-xl dark:border dark:border-gray-800"
+							class="mx-auto h-auto w-full rounded-lg border border-gray-800 bg-white p-8 shadow-lg transition-shadow group-hover:shadow-xl"
 						/>
 					</button>
 				</div>
@@ -1117,9 +1117,7 @@ function increment() &#123;
 					because it forces a deliberate pause on an action that cannot be undone.
 				</p>
 
-				<div
-					class="my-12 overflow-x-auto rounded-lg border border-gray-200 bg-gray-50 p-6 dark:border-gray-700 dark:bg-gray-900"
-				>
+				<div class="my-12 overflow-x-auto rounded-lg border border-gray-700 bg-gray-900 p-6">
 					<pre class="overflow-x-auto text-sm"><code
 							>sequenceDiagram
     participant Op as Operator
@@ -1187,9 +1185,7 @@ RETURNING last_val;`}</code
 					device might replay the same scan twice if the first request timed out before the server responded.
 				</p>
 
-				<div
-					class="my-12 overflow-x-auto rounded-lg border border-gray-200 bg-gray-50 p-6 dark:border-gray-700 dark:bg-gray-900"
-				>
+				<div class="my-12 overflow-x-auto rounded-lg border border-gray-700 bg-gray-900 p-6">
 					<pre class="overflow-x-auto text-sm"><code
 							>sequenceDiagram
     participant Device
@@ -1374,7 +1370,7 @@ def get_plu_by_barcode(barcode):
 						<img
 							src="/diagrams/picking-gateway.svg"
 							alt="Picking API Gateway Integration"
-							class="mx-auto h-auto w-full rounded-lg bg-white p-8 shadow-lg transition-shadow group-hover:shadow-xl dark:border dark:border-gray-800"
+							class="mx-auto h-auto w-full rounded-lg border border-gray-800 bg-white p-8 shadow-lg transition-shadow group-hover:shadow-xl"
 						/>
 					</button>
 				</div>
@@ -1404,7 +1400,7 @@ def get_plu_by_barcode(barcode):
 						<enhanced:img
 							src={pickingPdt}
 							alt="Picking confirmation dialog on the PDT"
-							class="mx-auto h-auto w-full rounded-lg shadow-lg transition-shadow group-hover:shadow-xl dark:border dark:border-gray-800"
+							class="mx-auto h-auto w-full rounded-lg border border-gray-800 shadow-lg transition-shadow group-hover:shadow-xl"
 							sizes="(min-width: 1024px) 896px, 100vw"
 						/>
 					</button>
@@ -1496,7 +1492,7 @@ def get_plu_by_barcode(barcode):
 						<enhanced:img
 							src={soInput}
 							alt="Item count entry screen on the PDA"
-							class="mx-auto h-auto w-full rounded-lg shadow-lg transition-shadow group-hover:shadow-xl dark:border dark:border-gray-800"
+							class="mx-auto h-auto w-full rounded-lg border border-gray-800 shadow-lg transition-shadow group-hover:shadow-xl"
 							sizes="(min-width: 1024px) 896px, 100vw"
 						/>
 					</button>
@@ -1516,7 +1512,7 @@ def get_plu_by_barcode(barcode):
 						<img
 							src="/diagrams/stock-opname-architecture.svg"
 							alt="Stock Opname System Architecture"
-							class="mx-auto h-auto w-full rounded-lg bg-white p-8 shadow-lg transition-shadow group-hover:shadow-xl dark:border dark:border-gray-800"
+							class="mx-auto h-auto w-full rounded-lg border border-gray-800 bg-white p-8 shadow-lg transition-shadow group-hover:shadow-xl"
 						/>
 					</button>
 				</div>
@@ -1644,10 +1640,10 @@ WHERE so_id = %(so_id)s
 		{/if}
 
 		<!-- Back to Blog -->
-		<div class="mt-24 border-t border-gray-200 pt-12 dark:border-gray-800">
+		<div class="mt-24 border-t border-gray-800 pt-12">
 			<a
 				href="/blog"
-				class="inline-flex items-center gap-2 text-lg text-gray-600 transition-colors hover:text-(--accent-text) dark:text-gray-400"
+				class="inline-flex items-center gap-2 text-lg text-gray-400 transition-colors hover:text-(--accent-text)"
 			>
 				<svg
 					class="h-5 w-5"
@@ -1687,10 +1683,6 @@ WHERE so_id = %(so_id)s
 	}
 
 	.prose {
-		color: rgb(107 114 128);
-	}
-
-	:global(.dark) .prose {
 		color: rgb(209 213 219);
 	}
 
@@ -1700,7 +1692,7 @@ WHERE so_id = %(so_id)s
 		margin-top: 2.5rem;
 		margin-bottom: 1rem;
 		text-transform: lowercase;
-		color: rgb(17 24 39);
+		color: white;
 		word-break: break-word;
 	}
 
@@ -1710,13 +1702,8 @@ WHERE so_id = %(so_id)s
 		margin-top: 2rem;
 		margin-bottom: 0.75rem;
 		text-transform: lowercase;
-		color: rgb(17 24 39);
+		color: white;
 		word-break: break-word;
-	}
-
-	:global(.dark) .prose h2,
-	:global(.dark) .prose h3 {
-		color: rgb(255 255 255) !important;
 	}
 
 	.prose p {
@@ -1727,65 +1714,40 @@ WHERE so_id = %(so_id)s
 
 	.prose strong {
 		font-weight: 600;
-		color: rgb(17 24 39);
-	}
-
-	:global(.dark) .prose strong {
-		color: rgb(255 255 255);
+		color: white;
 	}
 
 	.prose .lead {
 		font-size: 1.25rem;
 		font-weight: 300;
 		margin-bottom: 2rem;
-		color: rgb(55 65 81);
+		color: rgb(229 231 235);
 		word-break: break-word;
 	}
 
-	:global(.dark) .prose .lead {
-		color: rgb(229 231 235);
-	}
-
 	.prose pre {
-		background: rgb(249 250 251);
-		border: 1px solid rgb(229 231 235);
+		background: rgb(17 24 39);
+		border: 1px solid rgb(55 65 81);
 		border-radius: 0.5rem;
 		padding: 1.5rem;
 		overflow-x: auto;
 		margin: 2rem 0;
 	}
 
-	:global(.dark) .prose pre {
-		background: rgb(17 24 39);
-		border-color: rgb(55 65 81);
-	}
-
 	.prose code {
 		font-family: 'Courier New', monospace;
 		font-size: 0.875rem;
 		line-height: 1.7;
-		color: rgb(17 24 39);
-	}
-
-	:global(.dark) .prose code {
 		color: rgb(229 231 235);
 	}
 
 	.prose a {
-		color: rgb(7 54 254);
+		color: rgb(96 165 250);
 		text-decoration: underline;
 		transition: color 0.2s;
 	}
 
 	.prose a:hover {
-		color: rgb(29 78 216);
-	}
-
-	:global(.dark) .prose a {
-		color: rgb(96 165 250);
-	}
-
-	:global(.dark) .prose a:hover {
 		color: rgb(147 197 253);
 	}
 
