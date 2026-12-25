@@ -9,10 +9,14 @@ import type { Picture } from 'vite-imagetools';
  * no intrinsic dimensions. Globbing the directory with `query: { enhanced: true }`
  * hands every file to the image pipeline instead, and the component receives a
  * `Picture` object that compiles into a real `<picture>` element.
+ *
+ * The widths are listed because the default is `1x, 2x`, which ignores `sizes`
+ * and turns into widths once the images come from the build cache. An image is
+ * never enlarged, so a small one gets fewer versions.
  */
 const modules = import.meta.glob<{ default: Picture }>(
 	'/src/lib/assets/work/*.{avif,gif,heif,jpeg,jpg,png,tiff,webp}',
-	{ eager: true, query: { enhanced: true } }
+	{ eager: true, query: { enhanced: true, w: '640;1280;1920;2880;3900' } }
 );
 
 /**

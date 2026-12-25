@@ -7,11 +7,13 @@ Live site: [corneliusyoga.vercel.app](https://corneliusyoga.vercel.app)
 
 ## Features
 
-- Landing, about, and filtered work sections on one page.
+- Landing, about, and work sections on one page.
+- Three featured projects take one screen each: while scrolling, the picture grows to the full
+  width and the next one covers it. The other projects are a list. With reduced
+  motion, or in a very short window, the featured projects are listed too.
 - Work items of four kinds: external project links, internal case studies, image galleries,
   and embedded video.
-- Project titles and calls to action are both clickable and keyboard reachable. A numbered
-  plate covers each project's artwork and rolls up once when the item scrolls into view.
+- Project titles and calls to action are both clickable and keyboard reachable.
 - Images under `src/lib/assets/` are re-encoded to AVIF and WebP at several widths during
   the build, and served through `<picture>` with `srcset`.
 - Blog listing and article pages, with a reading progress bar and click-to-zoom diagrams and

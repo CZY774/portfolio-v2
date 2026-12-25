@@ -6,6 +6,8 @@ export type WorkItem = {
 	image?: string;
 	link?: string;
 	url?: string;
+	/** Shown on a screen of its own, before the list. Needs a landscape image. */
+	featured?: boolean;
 };
 
 export type Works = {
@@ -65,17 +67,19 @@ export const works: Works = {
 		},
 		{
 			type: 'app',
-			title: 'czmoney - personal finance tracker',
+			title: 'czmoney',
 			desc: 'live full-stack sveltekit personal finance app with supabase, rate limiting, forgot password, and ai-powered expense summaries',
 			link: 'https://czmoney.vercel.app',
-			image: 'website-16.png'
+			image: 'czmoney.png',
+			featured: true
 		},
 		{
 			type: 'app',
-			title: 'tanyabuah - ai fruit recognition',
+			title: 'tanyabuah',
 			desc: 'educational android app using mobilenetv2 and tensorflow lite for fruit recognition. hki registered in indonesia',
 			link: 'https://github.com/CZY774/TTU',
-			image: 'TanyaBuah.png'
+			image: 'TanyaBuah.png',
+			featured: true
 		},
 		{
 			type: 'app',
@@ -127,7 +131,8 @@ export const works: Works = {
 			title: 'kita satu rumah',
 			desc: 'youth leadership camp 2022 shortmovie',
 			url: 'https://www.youtube.com/embed/qjXdFmMGn84',
-			image: 'video-2.jpg'
+			image: 'video-2.jpg',
+			featured: true
 		},
 		{
 			type: 'video',
